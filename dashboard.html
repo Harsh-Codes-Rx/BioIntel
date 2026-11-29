@@ -1238,56 +1238,154 @@ function synthesizeEmergenceScore(bio) {
   let scoreSheet = DATA.sheets.find(s => s.sheet_category === 'emergence_score');
   
   if (scoreSheet && Array.isArray(scoreSheet.data) && scoreSheet.data.length > 0) {
-    const rows = scoreSheet.data.filter(r => r.Component || r['Requested Metric']);
-    let components = [];
-    let total = 0;
+    const isSummaryRow = (name, row) => {
+      if (!name) return false;
+      const n = name.trim().toLowerCase();
+      const summaryKeywords = [
+        'total', 'composite', 'provisional', 'partial emergence', 'mean', 
+        're-normalized', 'unweighted', 'verified partial sum', 'conservative floor'
+      ];
+      if (summaryKeywords.some(k => n.includes(k))) return true;
+      
+      const rawW = row.Weight ?? row['Pillar Weight'] ?? row['Assigned Weight'] ?? row.Max_Weight;
+      const wNum = parseFloat(rawW);
+      if (!isNaN(wNum) && (wNum === 1 || wNum === 100 || (wNum >= 0.7 && wNum <= 1.0))) {
+        return true;
+      }
+      
+      const flag = String(row['Status Flag'] || row['Verification Flag'] || '').toLowerCase();
+      if (flag.includes('total') || flag.includes('provisional score')) return true;
+      
+      return false;
+    };
 
-    rows.forEach(r => {
-      const compName = (r.Component || '').replace(/^[A-Z]\.\s*/, '').trim();
-      const weight = Number(r.Weight || 0.25);
-      const subscore = Number(r['Sub-Score (0-100)'] || r.SubScore || 70);
-      const contribution = Number(r['Weighted Contribution'] || (subscore * weight));
+    const parseNum = (val, fallback = 0) => {
+      if (val === null || val === undefined || val === '' || val === '—') return fallback;
+      if (typeof val === 'number') return isNaN(val) ? fallback : val;
+      const m = String(val).replace(/,/g, '').match(/[-+]?\d*\.?\d+/);
+      return m ? (parseFloat(m[0]) || fallback) : fallback;
+    };
+
+    let components = [];
+    let explicitTotal = null;
+
+    scoreSheet.data.forEach(r => {
+      const rawName = (
+        r.Component || r.Pillar || r.Dimension || 
+        r['Scoring Dimension'] || r['Score Component / Dimension'] || 
+        r.Metric || ''
+      ).trim();
+
+      if (!rawName) return;
+
+      if (isSummaryRow(rawName, r)) {
+        const rawTot = (
+          r['Weighted Contribution'] ?? r.Weighted_Contribution ?? 
+          r['Weighted Contribution Score'] ?? r['Weighted Score Contribution'] ?? 
+          r['Weighted Score'] ?? r['Component Score (0-100)'] ?? 
+          r['Sub-Score (0-100)'] ?? r.Sub_Score_0_to_100 ?? 
+          r.Assigned_Score ?? r['Live Excel Formula'] ?? r['hsCRP Weighted Points']
+        );
+        const parsed = parseNum(rawTot, -1);
+        if (parsed > 0) {
+          const lower = rawName.toLowerCase();
+          if (explicitTotal === null || lower.includes('provisional partial emergence') || lower.includes('composite emergence') || lower.includes('total emergence')) {
+            explicitTotal = parsed;
+          }
+        }
+        return;
+      }
+
+      // Format component name: strip leading "A. ", "1. ", etc.
+      let compName = rawName.replace(/^[A-Z0-9]+[\.\)]\s*/, '').trim();
+      compName = compName.replace(/\s*\(.*?\)$/, '').trim();
+
+      // Weight
+      let rawWeight = r.Weight ?? r['Pillar Weight'] ?? r['Assigned Weight'] ?? r.Max_Weight ?? 0.25;
+      let weight = parseNum(rawWeight, 0.25);
+      if (weight > 1.0) weight = weight / 100.0; // scale 25 -> 0.25
+
+      // Subscore
+      let rawSub = (
+        r['Sub-Score (0-100)'] ?? r.Sub_Score_0_to_100 ?? 
+        r['Normalized Sub-Score (0-100)'] ?? r['Sub-Score (0–100)'] ?? 
+        r['Component Score (0-100)'] ?? r.Assigned_Score ?? 
+        r['hsCRP Score (0-100)'] ?? r['IL-6 Score (0-100)'] ?? 
+        r.SubScore
+      );
+      let subscore = parseNum(rawSub, 0);
+
+      // Contribution
+      let rawContrib = (
+        r['Weighted Contribution'] ?? r.Weighted_Contribution ?? 
+        r['Weighted Contribution Score'] ?? r['Weighted Score Contribution'] ?? 
+        r['Weighted Score'] ?? r['Live Excel Formula'] ?? 
+        r['hsCRP Weighted Points']
+      );
+      let contrib = 0;
+      if (rawContrib !== undefined && rawContrib !== null && String(rawContrib).trim() !== '' && String(rawContrib).trim() !== '—') {
+        contrib = parseNum(rawContrib, subscore * weight);
+      } else {
+        contrib = subscore * weight;
+      }
+
+      if (subscore === 0 && contrib > 0 && weight > 0) {
+        subscore = Math.round(contrib / weight);
+      } else if (contrib === 0 && subscore > 0 && weight > 0) {
+        contrib = subscore * weight;
+      }
 
       components.push({
         name: compName || 'Dimension',
         weight: Math.round(weight * 100),
-        score: subscore,
-        contribution: contribution
+        score: Math.min(100, Math.max(0, Math.round(subscore * 10) / 10)),
+        contribution: Number(contrib.toFixed(2))
       });
-      total += contribution;
     });
 
-    SCORE = { total: Number(total.toFixed(2)), components };
-  } else {
-    // Dynamic Score Calculation for biomarkers without precomputed sheet (e.g., Bio 17 uCLU)
-    const trialCount = DATA.trials.length;
-    const pubCount = DATA.publications.length;
-    const regCount = DATA.regulatory.length;
-    const compCount = DATA.companies.length;
-
-    // Growth: 30%
-    const growthScore = Math.min(100, Math.round((pubCount * 3.5) + (trialCount * 1.5)));
-    // Progression: 25%
-    const hasInterventional = DATA.trials.some(t => /phase 2|phase 3|interventional/i.test(t.phase + ' ' + t.title));
-    const progressionScore = hasInterventional ? 75 : 60;
-    // Regulatory: 25%
-    const hasClearance = DATA.regulatory.some(r => /510\(k\)|pma|ce|approved|cleared/i.test(r.status));
-    const regScore = hasClearance ? 85 : Math.min(75, 40 + (regCount * 5));
-    // Breadth: 20%
-    const breadthScore = Math.min(95, 45 + (compCount * 4));
-
-    const total = (growthScore * 0.3) + (progressionScore * 0.25) + (regScore * 0.25) + (breadthScore * 0.2);
-
-    SCORE = {
-      total: Number(total.toFixed(2)),
-      components: [
-        { name: 'Growth', weight: 30, score: growthScore, contribution: Number((growthScore * 0.3).toFixed(2)) },
-        { name: 'Progression', weight: 25, score: progressionScore, contribution: Number((progressionScore * 0.25).toFixed(2)) },
-        { name: 'Regulatory', weight: 25, score: regScore, contribution: Number((regScore * 0.25).toFixed(2)) },
-        { name: 'Breadth', weight: 20, score: breadthScore, contribution: Number((breadthScore * 0.2).toFixed(2)) }
-      ]
-    };
+    if (components.length > 0) {
+      let sumContrib = components.reduce((sum, c) => sum + c.contribution, 0);
+      let finalTotal = sumContrib;
+      if (sumContrib === 0 && explicitTotal !== null && explicitTotal > 0) {
+        finalTotal = explicitTotal;
+      } else if (explicitTotal !== null && Math.abs(explicitTotal - sumContrib) < 2.0) {
+        finalTotal = explicitTotal;
+      }
+      
+      finalTotal = Math.min(100, Math.max(0, finalTotal));
+      SCORE = { total: Number(finalTotal.toFixed(2)), components };
+      return;
+    }
   }
+
+  // Dynamic Score Calculation for biomarkers without precomputed sheet (or missing valid components)
+  const trialCount = DATA.trials.length;
+  const pubCount = DATA.publications.length;
+  const regCount = DATA.regulatory.length;
+  const compCount = DATA.companies.length;
+
+  // Growth: 30%
+  const growthScore = Math.min(100, Math.round((pubCount * 3.5) + (trialCount * 1.5)));
+  // Progression: 25%
+  const hasInterventional = DATA.trials.some(t => /phase 2|phase 3|interventional/i.test(t.phase + ' ' + t.title));
+  const progressionScore = hasInterventional ? 75 : 60;
+  // Regulatory: 25%
+  const hasClearance = DATA.regulatory.some(r => /510\(k\)|pma|ce|approved|cleared/i.test(r.status));
+  const regScore = hasClearance ? 85 : Math.min(75, 40 + (regCount * 5));
+  // Breadth: 20%
+  const breadthScore = Math.min(95, 45 + (compCount * 4));
+
+  const total = Math.min(100, Math.max(0, (growthScore * 0.3) + (progressionScore * 0.25) + (regScore * 0.25) + (breadthScore * 0.2)));
+
+  SCORE = {
+    total: Number(total.toFixed(2)),
+    components: [
+      { name: 'Growth', weight: 30, score: growthScore, contribution: Number((growthScore * 0.3).toFixed(2)) },
+      { name: 'Progression', weight: 25, score: progressionScore, contribution: Number((progressionScore * 0.25).toFixed(2)) },
+      { name: 'Regulatory', weight: 25, score: regScore, contribution: Number((regScore * 0.25).toFixed(2)) },
+      { name: 'Breadth', weight: 20, score: breadthScore, contribution: Number((breadthScore * 0.2).toFixed(2)) }
+    ]
+  };
 }
 
 // ==========================================
@@ -1321,8 +1419,9 @@ function renderHero() {
   document.getElementById('noticeText').innerHTML = `<b>Clinical translation status:</b> ${esc(bio.name)} currently exhibits <b>${DATA.trials.length}</b> verified clinical trial protocols, <b>${DATA.publications.length}</b> scientific evidence citations, and <b>${clearedCount}</b> formal regulatory/guideline milestones. Status is based on active database records (vintage Nov 2026).`;
 
   // Score UI
-  document.getElementById('scoreTotalText').textContent = SCORE.total.toFixed(1);
-  document.getElementById('scoreCircle').style.background = `conic-gradient(#0a9a98 0 ${SCORE.total}%, #e8eef2 ${SCORE.total}% 100%)`;
+  const clampedTotal = Math.min(100, Math.max(0, SCORE.total));
+  document.getElementById('scoreTotalText').textContent = clampedTotal.toFixed(1);
+  document.getElementById('scoreCircle').style.background = `conic-gradient(#0a9a98 0 ${clampedTotal}%, #e8eef2 ${clampedTotal}% 100%)`;
   
   const scoreBarsEl = document.getElementById('scoreBars');
   scoreBarsEl.innerHTML = SCORE.components.map(c => `

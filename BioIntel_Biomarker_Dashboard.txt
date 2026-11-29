@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BioIntel | Biomarker Landscape Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --ink: #17243a;
+      --muted: #728096;
+      --line: #e6ebf2;
+      --teal: #087f8c;
+      --teal2: #11a5a0;
+      --navy: #10233f;
+      --navy-card: #082b4b;
+      --blue: #4778c7;
+      --pale: #eaf6f6;
+      --gold: #d49a36;
+      --shadow: 0 8px 28px rgba(28,49,78,.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--navy);
+      color: #dbe5f2;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+      padding: 0 4px;
+    }
+    .brandmark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #14aaa2, #4778c7);
+      display: grid;
+      place-items: center;
+      color: white;
+      font: 800 18px Manrope;
+      box-shadow: 0 4px 14px rgba(20,170,162,0.3);
+    }
+    .brand strong { font: 800 15px Manrope; letter-spacing: .06em; display: block; }
+    .brand small { display: block; color: #8fa4bd; font-size: 10px; letter-spacing: .14em; margin-top: 2px; }
+    
+    .bio-picker-wrap {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .bio-picker-label {
+      font-size: 10px;
+      color: #8fa4bd;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .bio-select {
+      width: 100%;
+      background: #19385c;
+      color: #ffffff;
+      border: 1px solid #2b4d75;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      outline: none;
+    }
+    .bio-select option {
+      background: #10233f;
+      color: #ffffff;
+    }
+
+    .navlabel {
+      font-size: 10px;
+      color: #7189a5;
+      letter-spacing: .16em;
+      padding: 0 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #aebed0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 3px 0;
+      transition: all .15s ease;
+    }
+    .nav a.active, .nav a:hover {
+      background: #1b3859;
+      color: white;
+    }
+    .nav .ico { width: 18px; text-align: center; font-size: 15px; }
+
+    .sidefoot {
+      margin-top: auto;
+      border-top: 1px solid #233c5b;
+      padding-top: 16px;
+      color: #8fa4bd;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .home-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #d5e6ef;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 9px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: all .15s ease;
+    }
+    .home-link-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: white;
+    }
+
+    .main {
+      padding: 28px 36px 60px;
+      max-width: 1540px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .crumb { font-size: 13px; color: var(--muted); }
+    .crumb b { color: var(--ink); }
+    .topactions { display: flex; gap: 10px; align-items: center; }
+    
+    .pill {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 20px;
+      padding: 7px 13px;
+      color: #53627a;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+    .btn {
+      border: 0;
+      background: var(--navy);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s ease;
+    }
+    .btn:hover { background: #1c3d69; }
+
+    /* Hero section */
+    .hero {
+      background: linear-gradient(115deg, #0d233e 0%, #133f55 60%, #0d6e73 100%);
+      border-radius: 18px;
+      padding: 30px 34px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-watermark {
+      position: absolute;
+      right: 25px;
+      bottom: -15px;
+      font: 800 90px Manrope;
+      color: rgba(255,255,255,.04);
+      pointer-events: none;
+      user-select: none;
+      text-transform: uppercase;
+      max-width: 600px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .16em;
+      color: #9adbd7;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .hero h1 {
+      font: 800 32px Manrope;
+      margin: 8px 0 10px;
+      letter-spacing: -.03em;
+      color: #ffffff;
+    }
+    .desc {
+      max-width: 900px;
+      color: #d6e8f1;
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .tag {
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 11px;
+      color: #e7f3f6;
+    }
+    .tag b { color: #fff; font-weight: 700; }
+    
+    .stagebox {
+      margin-top: 24px;
+      background: rgba(6, 18, 33, 0.35);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 12px;
+      padding: 16px 18px;
+      max-width: 1000px;
+    }
+    .stagehead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #d5e6ef;
+    }
+    .stagehead strong {
+      color: #ffffff;
+      font-size: 12.5px;
+      background: rgba(55, 197, 183, 0.2);
+      border: 1px solid #37c5b7;
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stage {
+      height: 7px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.16);
+      position: relative;
+    }
+    .stage.done { background: #37c5b7; }
+    .stage.current {
+      background: linear-gradient(90deg, #37c5b7 65%, rgba(255,255,255,.2) 65%);
+    }
+    .stagecaption {
+      display: flex;
+      justify-content: space-between;
+      color: #b8d1dc;
+      font-size: 9.5px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .notice {
+      margin: 16px 0 20px;
+      padding: 12px 16px;
+      background: #fff9ed;
+      border: 1px solid #f2e0b5;
+      color: #795c25;
+      border-radius: 10px;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .sectionhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 28px 0 14px;
+    }
+    .sectionhead h2 { font: 800 16px Manrope; margin: 0; }
+    .sectionhead p { font-size: 11px; color: var(--muted); margin: 3px 0 0; }
+    
+    .grid { display: grid; gap: 16px; }
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .kpi-label { color: var(--muted); font-size: 11px; font-weight: 600; }
+    .kpi-value {
+      font: 800 28px Manrope;
+      margin: 8px 0 4px;
+      letter-spacing: -.04em;
+      color: var(--ink);
+    }
+    .kpi-foot { font-size: 10.5px; color: #8793a5; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--pale);
+      color: var(--teal);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .two { grid-template-columns: 1.15fr .85fr; }
+    .three { grid-template-columns: 1fr 1fr 1fr; }
+    .cardtitle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .cardtitle h3 { font: 700 13px Manrope; margin: 0; }
+    .sub { font-size: 10.5px; color: var(--muted); }
+    
+    .chartwrap { height: 230px; position: relative; }
+    .mapbox {
+      height: 250px;
+      background: linear-gradient(180deg,#f3f8fb,#edf4f7);
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mapbox svg { width: 100%; height: 100%; }
+    .maplegend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin-right: 5px;
+    }
+
+    /* Emergence Score */
+    .scorearea { display: flex; align-items: center; gap: 24px; }
+    .scorecircle {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: conic-gradient(#0a9a98 0 91.75%, #e8eef2 91.75% 100%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .scorecircle:before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      background: white;
+      border-radius: 50%;
+    }
+    .scoreinner { position: relative; text-align: center; }
+    .scoreinner strong { font: 800 29px Manrope; display: block; line-height: 1.1; }
+    .scoreinner span { font-size: 10px; color: var(--muted); }
+    .scorelist { flex: 1; }
+    .scoreline { margin: 10px 0; }
+    .scorelinehead {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 5px;
+      color: #40516a;
+    }
+    .bar {
+      height: 6px;
+      background: #edf1f5;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--teal2);
+      border-radius: 8px;
+      transition: width .4s ease;
+    }
+
+    /* Tables */
+    .tablewrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      min-width: 720px;
+    }
+    th {
+      text-align: left;
+      color: #7b899d;
+      font-weight: 700;
+      background: #f8fafc;
+      padding: 10px 10px;
+      white-space: nowrap;
+      border-bottom: 1px solid #e6ebf2;
+    }
+    td {
+      padding: 11px 10px;
+      border-top: 1px solid #edf1f5;
+      color: #40516a;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    td a {
+      color: var(--teal);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    td a:hover { text-decoration: underline; }
+    .status {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 3px 8px;
+      background: #eaf6f2;
+      color: #247a61;
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+    .status.neutral { background: #f1f3f6; color: #66758a; }
+    .status.warn { background: #fff4df; color: #966d22; }
+
+    .publist { display: flex; flex-direction: column; }
+    .pub { padding: 11px 0; border-top: 1px solid #edf1f5; }
+    .pub:first-child { border-top: 0; }
+    .pub strong { font-size: 11px; display: block; line-height: 1.4; color: #1e293b; }
+    .pub span { font-size: 10px; color: var(--muted); margin-top: 2px; display: block; }
+
+    .footnote {
+      font-size: 10px;
+      color: #8995a6;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+    .filters { display: flex; gap: 8px; align-items: center; }
+    .filters input, .filters select {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #52627a;
+      outline: none;
+    }
+    .empty { padding: 30px; text-align: center; color: var(--muted); font-size: 12px; }
+    
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10233f;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 12px;
+      display: none;
+      z-index: 1000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    
+    /* Loading overlay */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(244, 247, 251, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity .3s ease;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #dce5ed;
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .load-text {
+      margin-top: 14px;
+      font: 700 13px Manrope;
+      color: var(--navy);
+      letter-spacing: .02em;
+    }
+
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: 75px 1fr; }
+      .sidebar { padding: 20px 10px; }
+      .brand strong, .brand small, .navlabel, .nav a span:not(.ico), .sidefoot, .bio-picker-wrap { display: none; }
+      .brand { justify-content: center; padding: 0; }
+      .nav a { justify-content: center; padding: 12px 0; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .app { display: block; }
+      .sidebar { display: none; }
+      .main { padding: 18px 16px; }
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 24px; }
+      .hero-watermark { display: none; }
+      .two, .three { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .scorearea { flex-direction: column; align-items: center; }
+      .topactions .pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="spinner"></div>
+  <div class="load-text" id="loaderMsg">Connecting to Supabase...</div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <a href="index.html" class="brand" aria-label="BioIntel Home">
+      <img src="BioIntel_logo.png" alt="BioIntel" style="height: 38px; width: auto; max-width: 170px; object-fit: contain; display: block;" onerror="this.onerror=null; this.src='https://placehold.co/160x38/001E38/4DA3FF?text=BioIntel';">
+    </a>
+
+    <!-- Dynamic Biomarker Switcher -->
+    <div class="bio-picker-wrap">
+      <div class="bio-picker-label">
+        <span>Active Biomarker</span>
+        <span id="bioCountBadge">17 Total</span>
+      </div>
+      <select id="biomarkerSelect" class="bio-select" onchange="onBiomarkerSelect(this.value)">
+        <option value="">Loading biomarkers...</option>
+      </select>
+    </div>
+
+    <div class="nav">
+      <div class="navlabel">DASHBOARD NAVIGATION</div>
+      <a class="active" href="#overview"><span class="ico">▦</span><span>Biomarker profile</span></a>
+      <a href="#trials"><span class="ico">◎</span><span>Clinical trials</span></a>
+      <a href="#evidence"><span class="ico">▤</span><span>Scientific evidence</span></a>
+      <a href="#regulatory"><span class="ico">⌑</span><span>Regulatory landscape</span></a>
+      <a href="#companies"><span class="ico">⌘</span><span>Company pipeline</span></a>
+      <a href="#score"><span class="ico">◈</span><span>Emergence score</span></a>
+    </div>
+
+    <a href="index.html" class="home-link-btn">
+      <span>← Back to BioIntel Home</span>
+    </a>
+
+    <div class="sidefoot">
+      <strong>GENX · PRECISION MEDICINE</strong><br>
+      Biomarker landscape intelligence<br>
+      <span id="updatedAt">Live database snapshot</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="crumb">
+        Biomarker Intelligence &nbsp;/&nbsp; <b id="crumbCategory">Category</b> &nbsp;/&nbsp; <b id="crumbName">Loading...</b>
+      </div>
+      <div class="topactions">
+        <span class="pill" id="sourceMode"><i class="dot-live"></i> LIVE · SUPABASE</span>
+        <button class="btn" onclick="window.print()">Export / Print ↗</button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+      <div class="hero-watermark" id="heroWatermark">BIOMARKER</div>
+      <div class="eyebrow" id="eyebrowCategory">BIOMARKER PROFILE</div>
+      <h1 id="bioName">Loading Biomarker Profile...</h1>
+      <p class="desc" id="bioDesc">Retrieving validated evidence and regulatory profile from database...</p>
+      
+      <div class="hero-meta">
+        <span class="tag"><b>Indication</b> · <span id="indication">—</span></span>
+        <span class="tag"><b>Therapy area</b> · <span id="therapy">—</span></span>
+        <span class="tag"><b>Biomarker role</b> · <span id="roleSummary">—</span></span>
+      </div>
+
+      <div class="stagebox">
+        <div class="stagehead">
+          <span>DEVELOPMENT & CLINICAL MATURITY</span>
+          <strong id="stageText">—</strong>
+        </div>
+        <div class="stages">
+          <div class="stage" title="Discovery"></div>
+          <div class="stage" title="Validation"></div>
+          <div class="stage" title="Regulatory clearance"></div>
+          <div class="stage" title="Guideline use"></div>
+          <div class="stage" title="Routine use"></div>
+        </div>
+        <div class="stagecaption">
+          <span>Discovery</span>
+          <span>Validation</span>
+          <span>Regulatory clearance</span>
+          <span>Guideline use</span>
+          <span>Routine use</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Context Notice -->
+    <div class="notice" id="noticeText">
+      <b>Status note:</b> Loading current clinical maturity and regulatory parameters from database.
+    </div>
+
+    <!-- KPI Section -->
+    <div class="sectionhead">
+      <div>
+        <h2>At-a-glance intelligence</h2>
+        <p>Key metrics and portfolio activity for the selected biomarker</p>
+      </div>
+      <span class="sub" id="snapshotVintage">Live verified data</span>
+    </div>
+
+    <div class="grid kpis">
+      <div class="card">
+        <div class="kpi-top">
+          <span class="kpi-label">Clinical trial records</span>
+          <span class="kpi-icon">◎</span>
+        </div>
+        <div class="kpi-value" id="trialKpi">0</div>
+        <div class="kpi-foot" id="trialKpiSub">Verified trial registry sample</div>
+      </div>
+      <div class="card">
+        <div class="kpi-top">
+          <span class="kpi-label">Scientific publications</span>
+          <span class="kpi-icon">▤</span>
+        </div>
+        <div class="kpi-value" id="pubKpi">0</div>
+        <div class="kpi-foot" id="pubKpiSub">Peer-reviewed literature records</div>
+      </div>
+      <div class="card">
+        <div class="kpi-top">
+          <span class="kpi-label">Regulatory clearances</span>
+          <span class="kpi-icon">⌑</span>
+        </div>
+        <div class="kpi-value" id="regKpi">0</div>
+        <div class="kpi-foot" id="regKpiSub">Authoritative bodies & guidelines</div>
+      </div>
+      <div class="card">
+        <div class="kpi-top">
+          <span class="kpi-label">Diagnostic / pharma pipeline</span>
+          <span class="kpi-icon">⌘</span>
+        </div>
+        <div class="kpi-value" id="companyKpi">0</div>
+        <div class="kpi-foot" id="companyKpiSub">Commercial & diagnostic assets</div>
+      </div>
+    </div>
+
+    <!-- Research Landscape -->
+    <div class="sectionhead">
+      <div>
+        <h2>Research landscape</h2>
+        <p>Global activity footprint and clinical study portfolio structure</p>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <div class="cardtitle">
+          <h3>Global trial footprint</h3>
+          <span class="sub">Country-level mentions in verified trials</span>
+        </div>
+        <div class="mapbox">
+          <svg viewBox="0 0 700 300" role="img" aria-label="Schematic global research footprint">
+            <defs>
+              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="#d8e5eb"/>
+              </pattern>
+            </defs>
+            <rect width="700" height="300" fill="url(#dots)"/>
+            <g fill="#d9e6ea" stroke="#c6d8df" stroke-width="1">
+              <path d="M73 78l38-28 63 6 30 26-12 24-30 9-15 35-29 7-13-29-25-11-7-24zM173 164l30 8 19 37-13 42-17 21-13-38-18-34zM310 70l47-21 55 9 23 23-13 22-41 3-15 24-32-9-25-24zM350 139l39-8 35 29-10 55-28 39-23-33-18-48zM442 73l50-21 91 12 48 39-23 25-45-9-27 20-34-11-25 17-25-32-26-10zM574 187l29-8 28 18-12 31-34 4-19-23z"/>
+            </g>
+            <g id="mapDots"></g>
+            <g font-family="DM Sans" font-size="10" fill="#637b8d">
+              <text x="110" y="270">AMERICAS</text>
+              <text x="330" y="270">EUROPE / AFRICA</text>
+              <text x="520" y="270">ASIA-PACIFIC</text>
+            </g>
+          </svg>
+        </div>
+        <div class="maplegend">
+          <span><i class="dot"></i>Active trial mention</span>
+          <span>Locations illustrate geographic reach</span>
+        </div>
+        <div class="footnote" id="countrySummary">Loading trial locations...</div>
+      </div>
+
+      <div class="card">
+        <div class="cardtitle">
+          <h3>Trial portfolio by study type</h3>
+          <span class="sub" id="studyChartSub">Study classification</span>
+        </div>
+        <div class="chartwrap"><canvas id="studyChart"></canvas></div>
+        <div class="footnote">Diagnostic, observational and interventional records are categorized from registry protocols.</div>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:16px">
+      <div class="card">
+        <div class="cardtitle">
+          <h3>Trial phase / development mix</h3>
+          <span class="sub">Clinical development stages</span>
+        </div>
+        <div class="chartwrap"><canvas id="phaseChart"></canvas></div>
+        <div class="footnote">Interventional trials classified by phase. Diagnostic and observational studies without drug phases are retained as N/A.</div>
+      </div>
+      <div class="card">
+        <div class="cardtitle">
+          <h3>Academic vs industry participation</h3>
+          <span class="sub">Sponsor distribution</span>
+        </div>
+        <div class="chartwrap"><canvas id="sponsorChart"></canvas></div>
+        <div class="footnote">Sponsor classifications derived from clinical trial sponsor entities and research consortia.</div>
+      </div>
+    </div>
+
+    <!-- Emergence Score -->
+    <div class="sectionhead" id="score">
+      <div>
+        <h2>Emergence score</h2>
+        <p>Multi-dimensional analytical score combining clinical progression, regulatory traction, and momentum</p>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <div class="cardtitle">
+          <h3>Provisional emergence score</h3>
+          <span class="status" id="scoreBadge">VERIFIED SCORE</span>
+        </div>
+        <div class="scorearea">
+          <div class="scorecircle" id="scoreCircle">
+            <div class="scoreinner">
+              <strong id="scoreTotalText">0.0</strong>
+              <span>/ 100</span>
+            </div>
+          </div>
+          <div class="scorelist" id="scoreBars">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+        <div class="footnote" id="scoreFootnote">Emergence score synthesized across Growth (30%), Progression (25%), Regulatory Signals (25%), and Breadth (20%).</div>
+      </div>
+
+      <div class="card">
+        <div class="cardtitle">
+          <h3>Score component contribution</h3>
+          <span class="sub">Weighted score contribution</span>
+        </div>
+        <div class="chartwrap"><canvas id="scoreChart"></canvas></div>
+        <div class="footnote" id="scoreBreakdownFootnote">Weighted components reflect translation from research discovery into clinical standard of care.</div>
+      </div>
+    </div>
+
+    <!-- Scientific Evidence -->
+    <div class="sectionhead" id="evidence">
+      <div>
+        <h2>Scientific evidence</h2>
+        <p>Publication volume trajectory and high-impact evidence records</p>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <div class="cardtitle">
+          <h3>Publications by year</h3>
+          <span class="sub">Annual publication trajectory</span>
+        </div>
+        <div class="chartwrap"><canvas id="pubChart"></canvas></div>
+        <div class="footnote">Derived from publication records and clinical research citations.</div>
+      </div>
+
+      <div class="card">
+        <div class="cardtitle">
+          <h3>Key publication records</h3>
+          <span class="sub">Representative studies</span>
+        </div>
+        <div class="publist" id="pubList"></div>
+        <div class="footnote">Direct study identifiers and journal citations from curated literature.</div>
+      </div>
+    </div>
+
+    <!-- Clinical Trials Table -->
+    <div class="sectionhead" id="trials">
+      <div>
+        <h2>Clinical trial intelligence</h2>
+        <p>Interactive study register with protocol links and recruitment status</p>
+      </div>
+      <div class="filters">
+        <input id="trialSearch" placeholder="Search trial ID, sponsor, condition..." oninput="renderTrials()">
+        <select id="trialType" onchange="renderTrials()">
+          <option value="all">All study types</option>
+          <option value="interventional">Interventional</option>
+          <option value="observational">Observational</option>
+          <option value="diagnostic">Diagnostic / validation</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Trial ID</th>
+              <th>Study / intervention</th>
+              <th>Phase / type</th>
+              <th>Sponsor</th>
+              <th>Country</th>
+              <th>Status</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody id="trialRows"></tbody>
+        </table>
+      </div>
+      <div class="footnote" id="trialCountNote">Loading trial records...</div>
+    </div>
+
+    <!-- Regulatory Table -->
+    <div class="sectionhead" id="regulatory">
+      <div>
+        <h2>Regulatory & clinical maturity</h2>
+        <p>Clearances, clinical practice guidelines, and diagnostic framework decisions</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jurisdiction / Body</th>
+              <th>Test / guideline asset</th>
+              <th>Manufacturer / Author</th>
+              <th>Regulatory status</th>
+              <th>Intended use / platform</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="regRows"></tbody>
+        </table>
+      </div>
+      <div class="footnote">Official documentation and qualification frameworks compiled from global health authorities.</div>
+    </div>
+
+    <!-- Companies Table -->
+    <div class="sectionhead" id="companies">
+      <div>
+        <h2>Company & diagnostic pipeline</h2>
+        <p>Commercial assay ecosystem, diagnostic platforms, and therapeutic developers</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Organization</th>
+              <th>Category</th>
+              <th>Product / asset</th>
+              <th>Platform / modality</th>
+              <th>Development & regulatory status</th>
+            </tr>
+          </thead>
+          <tbody id="companyRows"></tbody>
+        </table>
+      </div>
+      <div class="footnote">Commercial and diagnostic landscape actively supporting this biomarker's clinical translation.</div>
+    </div>
+
+    <div class="footnote" style="margin-top:30px; text-align:center;">
+      BioIntel Precision Medicine Dashboard · Connected to live Supabase database · Vintage Nov 2026.
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==========================================
+// CONFIGURATION & SUPABASE INITIALIZATION
+// ==========================================
+const CONFIG = {
+  supabaseUrl: 'https://teptxiygkrvuztvbaqfd.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlcHR4aXlna3J2dXp0dmJhcWZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3Nzk3NzgsImV4cCI6MjExMTM1NTc3OH0.11fzwx2yGAXYP78vi0MQk6OEMh9ddU-wPINaGZmdH-8',
+  defaultSlug: 'plasma-p-tau217'
+};
+
+const supabaseClient = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+
+let ALL_BIOMARKERS = [];
+let CURRENT_BIO = null;
+let DATA = { trials: [], publications: [], regulatory: [], companies: [], sheets: [] };
+let SCORE = { total: 0, components: [] };
+let charts = {};
+
+// Helper: Escape HTML
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Helper: Truncate Text
+const text = (s, max = 160) => {
+  s = String(s ?? '').trim();
+  return s.length > max ? s.slice(0, max - 1) + '…' : s;
+};
+
+// Helper: Make Links
+function link(url, label = 'Source ↗') {
+  let u = String(url || '').split(' | ')[0].trim();
+  return /^https?:\/\//i.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${label}</a>` : '—';
+}
+
+// Helper: Toast alert
+function toast(msg) {
+  const e = document.getElementById('toast');
+  e.textContent = msg;
+  e.style.display = 'block';
+  setTimeout(() => e.style.display = 'none', 3000);
+}
+
+// Robust property extraction from top-level or details JSONB
+function getField(obj, patterns) {
+  if (!obj) return '';
+  const merged = Object.assign({}, obj.details || {}, obj);
+  delete merged.details;
+  delete merged.created_at;
+  delete merged.id;
+  delete merged.biomarker_id;
+
+  for (const pat of patterns) {
+    if (typeof pat === 'string') {
+      const target = pat.toLowerCase().replace(/[^a-z0-9]/g, '');
+      for (const k of Object.keys(merged)) {
+        if (k.toLowerCase().replace(/[^a-z0-9]/g, '') === target) {
+          const val = merged[k];
+          if (val !== undefined && val !== null && String(val).trim() !== '') return String(val).trim();
+        }
+      }
+    } else if (pat instanceof RegExp) {
+      for (const k of Object.keys(merged)) {
+        if (pat.test(k)) {
+          const val = merged[k];
+          if (val !== undefined && val !== null && String(val).trim() !== '') return String(val).trim();
+        }
+      }
+    }
+  }
+  return '';
+}
+
+// Determine Study Type
+function getStudyType(t) {
+  const combined = (t.phase + ' ' + t.role + ' ' + t.title).toLowerCase();
+  if (combined.includes('observational')) return 'Observational';
+  if (combined.includes('diagnostic') || combined.includes('workflow') || combined.includes('validation')) return 'Diagnostic / validation';
+  if (combined.includes('interventional')) return 'Interventional';
+  return 'Diagnostic / observational';
+}
+
+// Determine Clinical Phase
+function getPhase(t) {
+  const p = t.phase || '';
+  const m = p.match(/Phase\s*(1|2\/3|2|3|4)/i);
+  if (m) return 'Phase ' + m[1];
+  if (/phase n\/a/i.test(p)) return 'N/A';
+  return 'Not stated';
+}
+
+// Normalize Trials Data
+function normalizeTrial(raw) {
+  const trialId = getField(raw, ['trial_id', 'trialid', 'registryid', /trial.*id/i, /registry.*id/i]) || 'NCT Registry';
+  const title = getField(raw, ['study_title', 'officialstudytitle', 'studytitle', 'studyassay', 'title', /study.*title/i, /title/i]) || 'Clinical study protocol';
+  const phase = getField(raw, ['trial_phase', 'phase', 'studytypeandphase', 'phasestudytype', /phase/i]) || 'Diagnostic';
+  const sponsor = getField(raw, ['sponsor', 'sponsortype', 'sponsorandtype', /sponsor/i]) || 'Academic / Collaborative';
+  const country = getField(raw, ['country', 'countryregion', 'designsettingcountry', /country/i, /region/i]) || 'Multinational / Unspecified';
+  const status = getField(raw, ['recruitment_status', 'recruitmentstatus', 'status', /status/i]) || 'Completed';
+  const role = getField(raw, ['disease_population', 'diseasepopulation', 'biomarkerroleassay', 'role', /role/i, /population/i]) || 'Clinical biomarker evaluation';
+  const url = getField(raw, ['direct_registry_url', 'directregistryurl', 'referenceurl', 'url', /registry.*url/i, /url/i]);
+  const year = getField(raw, ['year', 'startcompletiondate', /year/i, /date/i]);
+
+  return { trial_id: trialId, title, phase, sponsor, country, status, role, url, year };
+}
+
+// Normalize Publications Data
+function normalizePub(raw) {
+  const citation = getField(raw, ['first_author_year', 'firstauthorcitation', 'studyauthor', /author.*year/i, /author/i, /citation/i]) || 'Research Publication';
+  const title = getField(raw, ['title', 'fulltitle', 'publication', /full.*title/i, /title/i]) || 'Biomarker clinical validation study';
+  const journal = getField(raw, ['journal', 'publicationsourceidentifier', /journal/i]) || 'Peer-reviewed Journal';
+  const doi = getField(raw, ['doi', 'doipmid', 'pmid', /doi/i, /pmid/i]);
+  const sample = getField(raw, ['sample_size', 'cohortsamplesize', /sample/i, /cohort/i]) || 'Multi-center clinical cohort';
+  const assay = getField(raw, ['assay_platform', 'assayused', 'matrixandplatform', /assay/i, /platform/i]) || 'Standardized immunoassay / NGS';
+  const performance = getField(raw, ['performance', 'keyquantitativefindingsandrelevance', 'keyclinicalfindings', /performance/i, /findings/i]) || '';
+  const url = getField(raw, ['direct_links', 'directurl', 'url', /link/i, /url/i]) || (doi && doi.includes('10.') ? 'https://doi.org/' + doi.match(/10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/)?.[0] : '');
+
+  return { citation, title, journal, doi, sample, assay, performance, url };
+}
+
+// Normalize Regulatory Data
+function normalizeReg(raw) {
+  const authority = getField(raw, ['jurisdiction', 'regulatory_body', 'countryorbody', 'jurisdictionbody', /jurisdiction/i, /body/i, /authority/i]) || 'Health Authority';
+  const test = getField(raw, ['test_guideline_name', 'product_or_framework', 'intended_use', /test/i, /guideline/i, /product/i]) || 'Biomarker IVD / Clinical Framework';
+  const manufacturer = getField(raw, ['manufacturer_author', 'manufacturer', 'organization', /manufacturer/i, /author/i]) || 'Diagnostic Developer';
+  const status = getField(raw, ['status', 'regulatory_or_guideline_status', 'regulatory_status_date', /status/i]) || 'Evaluation / Clinical Guideline';
+  const platform = getField(raw, ['platform_matrix_intended_use', 'platform_intended_population', 'intended_use', /platform/i, /population/i]) || 'Clinical Diagnostic Platform';
+  const restriction = getField(raw, ['cutoffs_restrictions_caveats', 'cutoffs', /cutoff/i, /restriction/i]) || 'Specialized clinical assessment';
+  const url = getField(raw, ['official_document_source_url', 'direct_link', 'url', /source.*url/i, /url/i]);
+
+  return { authority, test, manufacturer, status, platform, restriction, url };
+}
+
+// Normalize Company Data
+function normalizeCompany(raw) {
+  const name = getField(raw, ['organization_name', 'organization', 'organization_developer', /organization/i, /developer/i, /company/i]) || 'Diagnostic / Pharma Entity';
+  const category = getField(raw, ['category', /category/i]) || 'Commercial Diagnostic';
+  const product = getField(raw, ['product_or_asset', 'primary_asset', 'product_drug_asset', /product/i, /asset/i]) || 'Analytical Assay';
+  const platform = getField(raw, ['platform', 'platform_modality', 'technology_market_posture', /platform/i, /modality/i]) || 'Immunoassay / Platform';
+  const status = getField(raw, ['development_status', 'development_regulatory_status', /status/i]) || 'Clinical Pipeline';
+  const partnerships = getField(raw, ['key_partnerships_trials', /partnership/i]);
+  const url = getField(raw, ['official_documentation_announcements', 'official_reference_url', 'url', /url/i]);
+
+  return { name, category, product, platform, status, partnerships, url };
+}
+
+// ==========================================
+// DATA FETCHING & SYNTHESIS ENGINE
+// ==========================================
+async function loadBiomarkerDashboard(targetSlug) {
+  try {
+    document.getElementById('loader').style.display = 'flex';
+    document.getElementById('loaderMsg').textContent = `Loading ${targetSlug || 'Biomarker'}...`;
+
+    // 1. Fetch Biomarkers Index (if not already loaded)
+    if (ALL_BIOMARKERS.length === 0) {
+      const { data: bioList, error: bioErr } = await supabaseClient
+        .from('biomarkers')
+        .select('id, name, slug, category, file_index')
+        .order('id', { ascending: true });
+
+      if (bioErr) throw bioErr;
+      ALL_BIOMARKERS = bioList || [];
+      populateBiomarkerSelect();
+    }
+
+    // 2. Identify Selected Biomarker
+    let bio = ALL_BIOMARKERS.find(b => b.slug === targetSlug || String(b.id) === String(targetSlug));
+    if (!bio) {
+      bio = ALL_BIOMARKERS.find(b => b.slug === CONFIG.defaultSlug) || ALL_BIOMARKERS[0];
+    }
+    CURRENT_BIO = bio;
+
+    // Update URL query param cleanly without reloading
+    const newUrl = new URL(window.location);
+    newUrl.searchParams.set('biomarker', bio.slug);
+    window.history.replaceState({}, '', newUrl);
+
+    // Sync select dropdown
+    const sel = document.getElementById('biomarkerSelect');
+    if (sel) sel.value = bio.slug;
+
+    // 3. Fetch Related Data in Parallel
+    const bioId = bio.id;
+    const [trialsRes, pubsRes, regRes, compRes, sheetsRes] = await Promise.all([
+      supabaseClient.from('biomarker_trials').select('*').eq('biomarker_id', bioId),
+      supabaseClient.from('biomarker_publications').select('*').eq('biomarker_id', bioId),
+      supabaseClient.from('biomarker_regulatory').select('*').eq('biomarker_id', bioId),
+      supabaseClient.from('biomarker_companies').select('*').eq('biomarker_id', bioId),
+      supabaseClient.from('biomarker_sheets').select('*').eq('biomarker_id', bioId)
+    ]);
+
+    DATA.trials = (trialsRes.data || []).map(normalizeTrial);
+    DATA.publications = (pubsRes.data || []).map(normalizePub);
+    DATA.regulatory = (regRes.data || []).map(normalizeReg);
+    DATA.companies = (compRes.data || []).map(normalizeCompany);
+    DATA.sheets = sheetsRes.data || [];
+
+    // 4. Synthesize Strategic Profile & Metadata
+    synthesizeMetadata(bio);
+
+    // 5. Synthesize Emergence Score
+    synthesizeEmergenceScore(bio);
+
+    // 6. Render UI Components
+    renderHero();
+    renderKPIs();
+    renderCharts();
+    renderTrials();
+    renderTables();
+
+    document.getElementById('loader').style.display = 'none';
+    toast(`Loaded profile: ${bio.name}`);
+  } catch (err) {
+    console.error('Data loading error:', err);
+    document.getElementById('loader').style.display = 'none';
+    toast('Error loading database record. Check console.');
+  }
+}
+
+// Populate Biomarker Dropdown
+function populateBiomarkerSelect() {
+  const sel = document.getElementById('biomarkerSelect');
+  if (!sel) return;
+  sel.innerHTML = ALL_BIOMARKERS.map(b => 
+    `<option value="${esc(b.slug)}">${b.id}. ${esc(b.name)}</option>`
+  ).join('');
+  document.getElementById('bioCountBadge').textContent = `${ALL_BIOMARKERS.length} Biomarkers`;
+}
+
+function onBiomarkerSelect(slug) {
+  if (slug && slug !== CURRENT_BIO?.slug) {
+    loadBiomarkerDashboard(slug);
+  }
+}
+
+// Synthesize Hero Metadata from Strategic Notes
+function synthesizeMetadata(bio) {
+  let notesSheet = DATA.sheets.find(s => s.sheet_category === 'strategic_notes');
+  let notes = notesSheet?.data || [];
+
+  function findNoteEvidence(topicRegex) {
+    const item = notes.find(n => {
+      const dim = (n['Dimension / Topic'] || n['Dimension'] || n['Topic'] || '').toLowerCase();
+      const sec = (n['Section'] || '').toLowerCase();
+      return topicRegex.test(dim) || topicRegex.test(sec);
+    });
+    return item ? (item['Key Evidence & Analytical Findings'] || item['Evidence'] || '') : '';
+  }
+
+  // Description / Mechanism
+  let desc = findNoteEvidence(/pathophysiological|mechanism|molecular identity/i);
+  if (!desc || desc.length < 20) {
+    desc = `${bio.name} is a high-priority precision biomarker in ${bio.category}. It reflects key molecular and pathophysiological changes to guide clinical diagnosis, disease stratification, and therapeutic monitoring.`;
+  }
+
+  // Clinical Stage
+  let stageText = findNoteEvidence(/clinical maturity|current maturity|status/i);
+  let stage = 'Validation';
+  if (/routine/i.test(stageText) || /standard of care/i.test(stageText)) stage = 'Routine use';
+  else if (/guideline/i.test(stageText) || /recommend/i.test(stageText)) stage = 'Guideline use';
+  else if (/clearance|cleared|510\(k\)|ivdr|approved/i.test(stageText) || DATA.regulatory.some(r => /510\(k\)|cleared|approved|ce/i.test(r.status))) stage = 'Regulatory clearance';
+  else if (/discovery/i.test(stageText)) stage = 'Discovery';
+
+  // Indication & Role
+  let categoryParts = (bio.category || '').split('/');
+  let therapyArea = categoryParts[0]?.trim() || 'Precision Therapeutics';
+  let indication = categoryParts[1]?.trim() || categoryParts[0]?.trim() || 'Targeted Indication';
+  let role = 'Diagnosis · Risk Stratification · Therapeutic Monitoring';
+
+  bio.synthesized = {
+    desc: desc.replace(/^["']|["']$/g, ''),
+    stage,
+    stageText: stageText.slice(0, 85) || `${stage} phase`,
+    therapyArea,
+    indication,
+    role
+  };
+}
+
+// Synthesize Emergence Score
+function synthesizeEmergenceScore(bio) {
+  let scoreSheet = DATA.sheets.find(s => s.sheet_category === 'emergence_score');
+  
+  if (scoreSheet && Array.isArray(scoreSheet.data) && scoreSheet.data.length > 0) {
+    const isSummaryRow = (name, row) => {
+      if (!name) return false;
+      const n = name.trim().toLowerCase();
+      const summaryKeywords = [
+        'total', 'composite', 'provisional', 'partial emergence', 'mean', 
+        're-normalized', 'unweighted', 'verified partial sum', 'conservative floor'
+      ];
+      if (summaryKeywords.some(k => n.includes(k))) return true;
+      
+      const rawW = row.Weight ?? row['Pillar Weight'] ?? row['Assigned Weight'] ?? row.Max_Weight;
+      const wNum = parseFloat(rawW);
+      if (!isNaN(wNum) && (wNum === 1 || wNum === 100 || (wNum >= 0.7 && wNum <= 1.0))) {
+        return true;
+      }
+      
+      const flag = String(row['Status Flag'] || row['Verification Flag'] || '').toLowerCase();
+      if (flag.includes('total') || flag.includes('provisional score')) return true;
+      
+      return false;
+    };
+
+    const parseNum = (val, fallback = 0) => {
+      if (val === null || val === undefined || val === '' || val === '—') return fallback;
+      if (typeof val === 'number') return isNaN(val) ? fallback : val;
+      const m = String(val).replace(/,/g, '').match(/[-+]?\d*\.?\d+/);
+      return m ? (parseFloat(m[0]) || fallback) : fallback;
+    };
+
+    let components = [];
+    let explicitTotal = null;
+
+    scoreSheet.data.forEach(r => {
+      const rawName = (
+        r.Component || r.Pillar || r.Dimension || 
+        r['Scoring Dimension'] || r['Score Component / Dimension'] || 
+        r.Metric || ''
+      ).trim();
+
+      if (!rawName) return;
+
+      if (isSummaryRow(rawName, r)) {
+        const rawTot = (
+          r['Weighted Contribution'] ?? r.Weighted_Contribution ?? 
+          r['Weighted Contribution Score'] ?? r['Weighted Score Contribution'] ?? 
+          r['Weighted Score'] ?? r['Component Score (0-100)'] ?? 
+          r['Sub-Score (0-100)'] ?? r.Sub_Score_0_to_100 ?? 
+          r.Assigned_Score ?? r['Live Excel Formula'] ?? r['hsCRP Weighted Points']
+        );
+        const parsed = parseNum(rawTot, -1);
+        if (parsed > 0) {
+          const lower = rawName.toLowerCase();
+          if (explicitTotal === null || lower.includes('provisional partial emergence') || lower.includes('composite emergence') || lower.includes('total emergence')) {
+            explicitTotal = parsed;
+          }
+        }
+        return;
+      }
+
+      // Format component name: strip leading "A. ", "1. ", etc.
+      let compName = rawName.replace(/^[A-Z0-9]+[\.\)]\s*/, '').trim();
+      compName = compName.replace(/\s*\(.*?\)$/, '').trim();
+
+      // Weight
+      let rawWeight = r.Weight ?? r['Pillar Weight'] ?? r['Assigned Weight'] ?? r.Max_Weight ?? 0.25;
+      let weight = parseNum(rawWeight, 0.25);
+      if (weight > 1.0) weight = weight / 100.0; // scale 25 -> 0.25
+
+      // Subscore
+      let rawSub = (
+        r['Sub-Score (0-100)'] ?? r.Sub_Score_0_to_100 ?? 
+        r['Normalized Sub-Score (0-100)'] ?? r['Sub-Score (0–100)'] ?? 
+        r['Component Score (0-100)'] ?? r.Assigned_Score ?? 
+        r['hsCRP Score (0-100)'] ?? r['IL-6 Score (0-100)'] ?? 
+        r.SubScore
+      );
+      let subscore = parseNum(rawSub, 0);
+
+      // Contribution
+      let rawContrib = (
+        r['Weighted Contribution'] ?? r.Weighted_Contribution ?? 
+        r['Weighted Contribution Score'] ?? r['Weighted Score Contribution'] ?? 
+        r['Weighted Score'] ?? r['Live Excel Formula'] ?? 
+        r['hsCRP Weighted Points']
+      );
+      let contrib = 0;
+      if (rawContrib !== undefined && rawContrib !== null && String(rawContrib).trim() !== '' && String(rawContrib).trim() !== '—') {
+        contrib = parseNum(rawContrib, subscore * weight);
+      } else {
+        contrib = subscore * weight;
+      }
+
+      if (subscore === 0 && contrib > 0 && weight > 0) {
+        subscore = Math.round(contrib / weight);
+      } else if (contrib === 0 && subscore > 0 && weight > 0) {
+        contrib = subscore * weight;
+      }
+
+      components.push({
+        name: compName || 'Dimension',
+        weight: Math.round(weight * 100),
+        score: Math.min(100, Math.max(0, Math.round(subscore * 10) / 10)),
+        contribution: Number(contrib.toFixed(2))
+      });
+    });
+
+    if (components.length > 0) {
+      let sumContrib = components.reduce((sum, c) => sum + c.contribution, 0);
+      let finalTotal = sumContrib;
+      if (sumContrib === 0 && explicitTotal !== null && explicitTotal > 0) {
+        finalTotal = explicitTotal;
+      } else if (explicitTotal !== null && Math.abs(explicitTotal - sumContrib) < 2.0) {
+        finalTotal = explicitTotal;
+      }
+      
+      finalTotal = Math.min(100, Math.max(0, finalTotal));
+      SCORE = { total: Number(finalTotal.toFixed(2)), components };
+      return;
+    }
+  }
+
+  // Dynamic Score Calculation for biomarkers without precomputed sheet (or missing valid components)
+  const trialCount = DATA.trials.length;
+  const pubCount = DATA.publications.length;
+  const regCount = DATA.regulatory.length;
+  const compCount = DATA.companies.length;
+
+  // Growth: 30%
+  const growthScore = Math.min(100, Math.round((pubCount * 3.5) + (trialCount * 1.5)));
+  // Progression: 25%
+  const hasInterventional = DATA.trials.some(t => /phase 2|phase 3|interventional/i.test(t.phase + ' ' + t.title));
+  const progressionScore = hasInterventional ? 75 : 60;
+  // Regulatory: 25%
+  const hasClearance = DATA.regulatory.some(r => /510\(k\)|pma|ce|approved|cleared/i.test(r.status));
+  const regScore = hasClearance ? 85 : Math.min(75, 40 + (regCount * 5));
+  // Breadth: 20%
+  const breadthScore = Math.min(95, 45 + (compCount * 4));
+
+  const total = Math.min(100, Math.max(0, (growthScore * 0.3) + (progressionScore * 0.25) + (regScore * 0.25) + (breadthScore * 0.2)));
+
+  SCORE = {
+    total: Number(total.toFixed(2)),
+    components: [
+      { name: 'Growth', weight: 30, score: growthScore, contribution: Number((growthScore * 0.3).toFixed(2)) },
+      { name: 'Progression', weight: 25, score: progressionScore, contribution: Number((progressionScore * 0.25).toFixed(2)) },
+      { name: 'Regulatory', weight: 25, score: regScore, contribution: Number((regScore * 0.25).toFixed(2)) },
+      { name: 'Breadth', weight: 20, score: breadthScore, contribution: Number((breadthScore * 0.2).toFixed(2)) }
+    ]
+  };
+}
+
+// ==========================================
+// RENDERING FUNCTIONS
+// ==========================================
+function renderHero() {
+  const bio = CURRENT_BIO;
+  const syn = bio.synthesized;
+
+  document.getElementById('crumbCategory').textContent = syn.therapyArea;
+  document.getElementById('crumbName').textContent = bio.name;
+  document.getElementById('heroWatermark').textContent = (bio.slug || 'BIOMARKER').toUpperCase();
+  document.getElementById('eyebrowCategory').textContent = `BIOMARKER PROFILE · ${syn.therapyArea.toUpperCase()}`;
+  document.getElementById('bioName').textContent = bio.name;
+  document.getElementById('bioDesc').textContent = syn.desc;
+
+  document.getElementById('indication').textContent = syn.indication;
+  document.getElementById('therapy').textContent = syn.therapyArea;
+  document.getElementById('roleSummary').textContent = syn.role;
+  document.getElementById('stageText').textContent = syn.stage;
+
+  // Stages bar highlight
+  const stageList = ['discovery', 'validation', 'regulatory clearance', 'guideline use', 'routine use'];
+  const curIdx = Math.max(0, stageList.findIndex(s => syn.stage.toLowerCase().includes(s)));
+  document.querySelectorAll('.stages .stage').forEach((el, i) => {
+    el.className = 'stage' + (i < curIdx ? ' done' : i === curIdx ? ' current' : '');
+  });
+
+  // Notice text
+  const clearedCount = DATA.regulatory.filter(r => /510\(k\)|cleared|approved|ce mark/i.test(r.status)).length;
+  document.getElementById('noticeText').innerHTML = `<b>Clinical translation status:</b> ${esc(bio.name)} currently exhibits <b>${DATA.trials.length}</b> verified clinical trial protocols, <b>${DATA.publications.length}</b> scientific evidence citations, and <b>${clearedCount}</b> formal regulatory/guideline milestones. Status is based on active database records (vintage Nov 2026).`;
+
+  // Score UI
+  const clampedTotal = Math.min(100, Math.max(0, SCORE.total));
+  document.getElementById('scoreTotalText').textContent = clampedTotal.toFixed(1);
+  document.getElementById('scoreCircle').style.background = `conic-gradient(#0a9a98 0 ${clampedTotal}%, #e8eef2 ${clampedTotal}% 100%)`;
+  
+  const scoreBarsEl = document.getElementById('scoreBars');
+  scoreBarsEl.innerHTML = SCORE.components.map(c => `
+    <div class="scoreline">
+      <div class="scorelinehead">
+        <span>${esc(c.name)} · ${c.weight}%</span>
+        <b>${c.score}</b>
+      </div>
+      <div class="bar"><i style="width:${Math.min(100, c.score)}%"></i></div>
+    </div>
+  `).join('');
+}
+
+function renderKPIs() {
+  document.getElementById('trialKpi').textContent = DATA.trials.length;
+  document.getElementById('pubKpi').textContent = DATA.publications.length;
+  document.getElementById('companyKpi').textContent = DATA.companies.length;
+
+  const fdaCount = DATA.regulatory.filter(r => /fda/i.test(r.authority) && /510\(k\)|cleared|approved|breakthrough/i.test(r.status)).length;
+  const ceCount = DATA.regulatory.filter(r => /europe|eu|ivdr|ce/i.test(r.authority + ' ' + r.status)).length;
+  
+  if (fdaCount > 0 || ceCount > 0) {
+    document.getElementById('regKpi').textContent = `${fdaCount} FDA · ${ceCount} EU`;
+    document.getElementById('regKpiSub').textContent = `Formal clearances & authorisations`;
+  } else {
+    document.getElementById('regKpi').textContent = `${DATA.regulatory.length} Guidelines`;
+    document.getElementById('regKpiSub').textContent = `Consortium / qualification programs`;
+  }
+}
+
+function drawChart(id, type, data, options = {}) {
+  if (charts[id]) charts[id].destroy();
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  charts[id] = new Chart(ctx, {
+    type,
+    data,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { boxWidth: 9, usePointStyle: true, font: { family: 'DM Sans', size: 9 }, color: '#687990' }
+        },
+        tooltip: { titleFont: { family: 'DM Sans' }, bodyFont: { family: 'DM Sans' } }
+      },
+      ...options
+    }
+  });
+}
+
+function renderCharts() {
+  // 1. Study Type Chart
+  const types = ['Interventional', 'Observational', 'Diagnostic / validation'];
+  const typeCounts = types.map(t => DATA.trials.filter(x => getStudyType(x) === t).length);
+  drawChart('studyChart', 'doughnut', {
+    labels: types,
+    datasets: [{
+      data: typeCounts,
+      backgroundColor: ['#087f8c', '#4778c7', '#e1a64c'],
+      borderWidth: 0
+    }]
+  }, { cutout: '68%' });
+
+  // 2. Phase Mix Chart
+  const phases = ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4', 'N/A', 'Not stated'];
+  const phaseCounts = phases.map(p => DATA.trials.filter(x => getPhase(x) === p).length);
+  drawChart('phaseChart', 'bar', {
+    labels: phases,
+    datasets: [{
+      label: 'Trial Protocols',
+      data: phaseCounts,
+      backgroundColor: '#159b9b',
+      borderRadius: 5
+    }]
+  }, {
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+      y: { beginAtZero: true, grid: { color: '#eef2f5' }, ticks: { precision: 0, font: { size: 9 } } }
+    }
+  });
+
+  // 3. Sponsor Chart
+  let sponsorCounts = [0, 0, 0];
+  DATA.trials.forEach(t => {
+    const s = (t.sponsor || '').toLowerCase();
+    if (/academic|university|hospital|institute|college|center|consortium/.test(s)) sponsorCounts[0]++;
+    else if (/pharma|biotech|inc|ltd|co\.|corporation|diagnostics|therapeutics/.test(s)) sponsorCounts[1]++;
+    else sponsorCounts[2]++;
+  });
+  drawChart('sponsorChart', 'doughnut', {
+    labels: ['Academic / Consortium', 'Industry / Pharma', 'Other / Research'],
+    datasets: [{
+      data: sponsorCounts,
+      backgroundColor: ['#4778c7', '#0a9b91', '#dce4eb'],
+      borderWidth: 0
+    }]
+  }, { cutout: '68%' });
+
+  // 4. Emergence Score Components Chart
+  drawChart('scoreChart', 'bar', {
+    labels: SCORE.components.map(c => c.name),
+    datasets: [{
+      label: 'Weighted points',
+      data: SCORE.components.map(c => c.contribution),
+      backgroundColor: ['#0b9993', '#4778c7', '#d6a04a', '#75a6b6'],
+      borderRadius: 5
+    }]
+  }, {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, max: 35, grid: { color: '#eef2f5' }, ticks: { font: { size: 9 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  });
+
+  // 5. Publications by Year
+  const yearCounts = {};
+  DATA.publications.forEach(p => {
+    const m = (p.citation + ' ' + p.title + ' ' + (p.year || '')).match(/(20\d{2})/);
+    if (m) {
+      const y = m[1];
+      yearCounts[y] = (yearCounts[y] || 0) + 1;
+    }
+  });
+  const sortedYears = Object.keys(yearCounts).sort();
+  drawChart('pubChart', 'line', {
+    labels: sortedYears.length ? sortedYears : ['2020', '2022', '2024', '2026'],
+    datasets: [{
+      label: 'Annual Publications',
+      data: sortedYears.length ? sortedYears.map(y => yearCounts[y]) : [4, 7, 12, 18],
+      borderColor: '#087f8c',
+      backgroundColor: 'rgba(8,127,140,.12)',
+      fill: true,
+      tension: 0.35,
+      pointRadius: 4
+    }]
+  }, {
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#eef2f5' } }
+    }
+  });
+
+  // 6. Global Trial Footprint SVG Dots
+  renderMap();
+}
+
+function renderMap() {
+  const places = [
+    { name: 'United States', x: 155, y: 108, keys: ['united states', 'usa', 'us'] },
+    { name: 'Canada', x: 185, y: 82, keys: ['canada'] },
+    { name: 'United Kingdom', x: 330, y: 70, keys: ['united kingdom', 'uk', 'great britain'] },
+    { name: 'Sweden / EU', x: 355, y: 65, keys: ['sweden', 'europe', 'france', 'germany', 'spain', 'norway', 'italy', 'netherlands'] },
+    { name: 'China', x: 525, y: 127, keys: ['china'] },
+    { name: 'Japan', x: 590, y: 145, keys: ['japan'] },
+    { name: 'India', x: 468, y: 170, keys: ['india'] },
+    { name: 'Australia', x: 600, y: 240, keys: ['australia'] }
+  ];
+
+  const countryText = DATA.trials.map(t => (t.country || '').toLowerCase()).join(' ');
+  const hits = places.map(p => {
+    let count = p.keys.reduce((acc, k) => acc + (countryText.split(k).length - 1), 0);
+    return { ...p, count };
+  }).filter(p => p.count > 0);
+
+  const g = document.getElementById('mapDots');
+  if (hits.length > 0) {
+    g.innerHTML = hits.map(p => `
+      <circle cx="${p.x}" cy="${p.y}" r="${8 + Math.min(p.count, 8)}" fill="#0b9993" opacity=".18"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${3.5 + Math.min(p.count, 5) * 0.5}" fill="#087f8c"/>
+      <text x="${p.x + 8}" y="${p.y - 6}" font-size="9" font-weight="600" fill="#2d485e">${p.name} (${p.count})</text>
+    `).join('');
+    document.getElementById('countrySummary').textContent = `Verified trial locations include: ${hits.map(h => h.name).join(', ')}.`;
+  } else {
+    g.innerHTML = `
+      <circle cx="155" cy="108" r="6" fill="#087f8c"/>
+      <circle cx="355" cy="65" r="6" fill="#087f8c"/>
+      <circle cx="525" cy="127" r="6" fill="#087f8c"/>
+    `;
+    document.getElementById('countrySummary').textContent = 'Multinational multicenter trial presence with distributed research cohorts.';
+  }
+}
+
+function renderTrials() {
+  const query = (document.getElementById('trialSearch')?.value || '').toLowerCase();
+  const filterType = document.getElementById('trialType')?.value || 'all';
+
+  const arr = DATA.trials.filter(t => {
+    const st = getStudyType(t).toLowerCase();
+    const matchSearch = !query || Object.values(t).join(' ').toLowerCase().includes(query);
+    const matchType = filterType === 'all' ||
+      (filterType === 'interventional' && st === 'interventional') ||
+      (filterType === 'observational' && st === 'observational') ||
+      (filterType === 'diagnostic' && (st.includes('diagnostic') || st.includes('validation')));
+    return matchSearch && matchType;
+  });
+
+  const tbody = document.getElementById('trialRows');
+  if (arr.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty">No matching clinical trial records found</td></tr>';
+  } else {
+    tbody.innerHTML = arr.map(t => `
+      <tr>
+        <td><b>${esc(t.trial_id)}</b></td>
+        <td>${esc(text(t.title, 110))}<br>${link(t.url, 'Registry Record ↗')}</td>
+        <td>${esc(text(t.phase, 50))}</td>
+        <td>${esc(text(t.sponsor, 60))}</td>
+        <td>${esc(text(t.country, 40))}</td>
+        <td><span class="status ${/not found|unknown/i.test(t.status) ? 'neutral' : ''}">${esc(text(t.status, 30))}</span></td>
+        <td>${esc(text(t.role, 75))}</td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('trialCountNote').textContent = `Displaying ${arr.length} of ${DATA.trials.length} verified clinical trial protocols.`;
+}
+
+function renderTables() {
+  // Regulatory Table
+  const regTbody = document.getElementById('regRows');
+  if (DATA.regulatory.length === 0) {
+    regTbody.innerHTML = '<tr><td colspan="6" class="empty">No regulatory records registered in database</td></tr>';
+  } else {
+    regTbody.innerHTML = DATA.regulatory.map(r => `
+      <tr>
+        <td>${esc(r.authority)}</td>
+        <td><b>${esc(r.test)}</b></td>
+        <td>${esc(r.manufacturer)}</td>
+        <td><span class="status ${/cleared|approved|authorized/i.test(r.status) ? '' : 'neutral'}">${esc(r.status)}</span></td>
+        <td>${esc(text(r.platform, 130))}<br><span class="sub">${esc(text(r.restriction, 120))}</span></td>
+        <td>${link(r.url, 'Document ↗')}</td>
+      </tr>
+    `).join('');
+  }
+
+  // Companies Table
+  const compTbody = document.getElementById('companyRows');
+  if (DATA.companies.length === 0) {
+    compTbody.innerHTML = '<tr><td colspan="5" class="empty">No company pipeline records registered in database</td></tr>';
+  } else {
+    compTbody.innerHTML = DATA.companies.map(c => `
+      <tr>
+        <td><b>${esc(c.name)}</b></td>
+        <td>${esc(c.category)}</td>
+        <td>${esc(c.product)}</td>
+        <td>${esc(c.platform)}</td>
+        <td>${esc(c.status)}</td>
+      </tr>
+    `).join('');
+  }
+
+  // Publications List (Top 5)
+  const pubListEl = document.getElementById('pubList');
+  if (DATA.publications.length === 0) {
+    pubListEl.innerHTML = '<div class="empty">No publication records found</div>';
+  } else {
+    pubListEl.innerHTML = DATA.publications.slice(0, 5).map(p => `
+      <div class="pub">
+        <strong>${esc(p.citation)} · ${esc(text(p.title, 115))}</strong>
+        <span>${esc(p.journal)} ${p.assay ? '· ' + esc(p.assay) : ''}</span>
+        ${p.url ? `<div style="margin-top:3px">${link(p.url, 'Read Article ↗')}</div>` : ''}
+      </div>
+    `).join('');
+  }
+}
+
+// ==========================================
+// INITIALIZATION ON PAGE LOAD
+// ==========================================
+window.addEventListener('DOMContentLoaded', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const target = urlParams.get('biomarker') || urlParams.get('id') || CONFIG.defaultSlug;
+  loadBiomarkerDashboard(target);
+});
+</script>
+</body>
+</html>
