@@ -1,0 +1,2718 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>BioIntel - Precision Biomarker & Clinical Trial Intelligence</title>
+
+	<!-- Google Fonts: Lexend & Roboto -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+	<style>
+		:root {
+			--citeline-navy: #001E38;
+			--citeline-navy-dark: #001529;
+			--citeline-navy-card: #082B4B;
+			--biointel-purple-navy: #14123B;
+			--biointel-purple-card: #1C194D;
+			--citeline-blue: #0055FF;
+			--citeline-blue-hover: #0044CC;
+			--citeline-blue-light: #E8F0FE;
+			--citeline-cyan: #00A3E0;
+			--accent-blue: #4DA3FF;
+			--citeline-gray-bg: #F4F6F9;
+			--citeline-border: #DCE3EC;
+			--citeline-text: #1A2B3C;
+			--citeline-text-muted: #8E9BAE;
+		}
+
+		*, *::before, *::after {
+			box-sizing: border-box;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			margin: 0;
+			padding: 0;
+			font-family: 'Lexend', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+			color: #ffffff;
+			background-color: var(--citeline-navy);
+			line-height: 1.6;
+			-webkit-font-smoothing: antialiased;
+			overflow-x: hidden;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		/* ==================== 1. HEADER SECTION ==================== */
+		header.site-header {
+			position: sticky;
+			top: 0;
+			z-index: 1000;
+			background-color: var(--citeline-navy);
+			border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+			box-shadow: 0 4px 18px rgba(0, 15, 30, 0.4);
+			height: 68px;
+			display: flex;
+			align-items: center;
+			width: 100%;
+		}
+
+		.header-container {
+			max-width: 1280px;
+			width: 100%;
+			margin: 0 auto;
+			padding: 0 28px;
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;
+		}
+
+		.header-logo-link {
+			display: inline-flex;
+			align-items: center;
+			transition: opacity 0.2s ease;
+		}
+
+		.header-logo-link:hover {
+			opacity: 0.92;
+		}
+
+		.header-logo-img {
+			height: 42px;
+			width: auto;
+			max-width: 200px;
+			object-fit: contain;
+			display: block;
+		}
+
+		/* ==================== 2. HERO SECTION WITH BACKGROUND VIDEO ==================== */
+		.hero-section {
+			position: relative;
+			width: 100%;
+			min-height: 520px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			background-color: var(--citeline-navy);
+			padding: 96px 24px;
+			text-align: center;
+		}
+
+		.hero-video-bg {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			min-width: 100%;
+			min-height: 100%;
+			width: auto;
+			height: auto;
+			transform: translate(-50%, -50%);
+			object-fit: cover;
+			z-index: 0;
+			pointer-events: none;
+		}
+
+		.hero-overlay {
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(180deg, rgba(0, 20, 45, 0.72) 0%, rgba(0, 15, 35, 0.82) 100%);
+			z-index: 1;
+		}
+
+		.hero-content {
+			position: relative;
+			z-index: 2;
+			max-width: 880px;
+			margin: 0 auto;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+		}
+
+		.hero-title {
+			font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+			font-weight: 800;
+			line-height: 1.18;
+			letter-spacing: -0.025em;
+			color: #ffffff;
+			margin: 0 0 20px 0;
+			text-align: center;
+			width: 100%;
+			text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+		}
+
+		.hero-title span {
+			color: var(--accent-blue);
+		}
+
+		.hero-subtitle {
+			font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+			line-height: 1.65;
+			color: rgba(255, 255, 255, 0.9);
+			font-weight: 300;
+			max-width: 720px;
+			margin: 0 auto 32px;
+			text-align: center;
+			text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+		}
+
+		.hero-cta-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 13px 30px;
+			border-radius: 999px;
+			background-color: var(--citeline-blue);
+			color: #ffffff;
+			font-size: 15px;
+			font-weight: 600;
+			box-shadow: 0 4px 16px rgba(0, 85, 255, 0.4);
+			transition: all 0.2s ease;
+		}
+
+		.hero-cta-btn:hover {
+			background-color: var(--citeline-blue-hover);
+			transform: translateY(-2px);
+			box-shadow: 0 6px 20px rgba(0, 85, 255, 0.5);
+		}
+
+		/* ==================== 3. FOUR METRICS CARDS (ONE ROW) ==================== */
+		.metrics-section {
+			width: 100%;
+			background-color: #00162B;
+			padding: 44px 0 54px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+		}
+
+		.metrics-container {
+			max-width: 1280px;
+			margin: 0 auto;
+			padding: 0 24px;
+		}
+
+		.metrics-heading {
+			text-align: center;
+			margin-bottom: 30px;
+		}
+
+		.metrics-heading h2 {
+			font-size: 1.65rem;
+			font-weight: 700;
+			letter-spacing: -0.015em;
+			color: #ffffff;
+			margin: 0 0 6px 0;
+		}
+
+		.metrics-heading p {
+			font-size: 14px;
+			color: var(--citeline-text-muted);
+			margin: 0;
+		}
+
+		.metrics-grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 18px;
+			align-items: stretch;
+		}
+
+		.metric-card {
+			background: linear-gradient(145deg, #072642 0%, #051C33 100%);
+			border: 1px solid rgba(255, 255, 255, 0.12);
+			border-radius: 14px;
+			padding: 24px 16px;
+			text-align: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 8px 24px rgba(0, 15, 30, 0.35);
+			transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		.metric-card:hover {
+			transform: translateY(-3px);
+			border-color: rgba(77, 163, 255, 0.4);
+			box-shadow: 0 12px 30px rgba(0, 85, 255, 0.15);
+		}
+
+		.metric-number {
+			font-size: clamp(2rem, 2.7vw, 2.5rem);
+			font-weight: 800;
+			color: var(--accent-blue);
+			line-height: 1.1;
+			margin-bottom: 6px;
+			letter-spacing: -0.02em;
+		}
+
+		.metric-label {
+			font-size: 14px;
+			font-weight: 500;
+			color: rgba(255, 255, 255, 0.9);
+			line-height: 1.35;
+		}
+
+		/* ==================== 4. COMPREHENSIVE INTELLIGENCE PORTFOLIO (#082B4B FULL-WIDTH) ==================== */
+		.portfolio-section {
+			width: 100%;
+			background-color: #082B4B;
+			padding: 84px 0 96px;
+			color: #ffffff;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+		}
+
+		.portfolio-inner {
+			max-width: 1240px;
+			margin: 0 auto;
+			padding: 0 24px;
+		}
+
+		.portfolio-header {
+			text-align: center;
+			max-width: 840px;
+			margin: 0 auto 40px;
+		}
+
+		.portfolio-badge {
+			display: inline-block;
+			background: rgba(77, 163, 255, 0.14);
+			color: var(--accent-blue);
+			border: 1px solid rgba(77, 163, 255, 0.28);
+			padding: 5px 14px;
+			border-radius: 999px;
+			font-size: 12px;
+			font-weight: 600;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			margin-bottom: 14px;
+		}
+
+		.portfolio-header h2 {
+			font-size: clamp(2rem, 3.2vw, 2.7rem);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			color: #ffffff;
+			margin: 0 0 14px 0;
+			line-height: 1.2;
+		}
+
+		.portfolio-header p {
+			font-size: 16px;
+			color: rgba(255, 255, 255, 0.84);
+			line-height: 1.6;
+			margin: 0;
+		}
+
+		/* Therapy Area Filter Tabs */
+		.therapy-tabs-wrapper {
+			margin-bottom: 32px;
+			overflow-x: auto;
+			padding-bottom: 8px;
+			-webkit-overflow-scrolling: touch;
+		}
+
+		.therapy-tabs {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+
+		.therapy-tab-btn {
+			background: rgba(255, 255, 255, 0.07);
+			border: 1px solid rgba(255, 255, 255, 0.16);
+			color: rgba(255, 255, 255, 0.88);
+			padding: 9px 18px;
+			border-radius: 999px;
+			font-size: 13.5px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font-family: inherit;
+		}
+
+		.therapy-tab-btn:hover {
+			background: rgba(255, 255, 255, 0.14);
+			color: #ffffff;
+			border-color: rgba(255, 255, 255, 0.3);
+		}
+
+		.therapy-tab-btn.active {
+			background: var(--citeline-blue);
+			color: #ffffff;
+			border-color: var(--citeline-blue);
+			box-shadow: 0 3px 12px rgba(0, 85, 255, 0.4);
+		}
+
+		.therapy-tab-btn .tab-count {
+			background: rgba(255, 255, 255, 0.2);
+			font-size: 11px;
+			padding: 2px 7px;
+			border-radius: 999px;
+			font-weight: 600;
+		}
+
+		/* Biomarker Lengthy List & Exclusive Accordion */
+		.biomarker-list-container {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			max-width: 1080px;
+			margin: 0 auto;
+		}
+
+		.biomarker-accordion-item {
+			background: rgba(255, 255, 255, 0.045);
+			border: 1px solid rgba(255, 255, 255, 0.12);
+			border-radius: 12px;
+			overflow: hidden;
+			transition: all 0.25s ease;
+		}
+
+		.biomarker-accordion-item:hover {
+			border-color: rgba(77, 163, 255, 0.35);
+			background: rgba(255, 255, 255, 0.065);
+		}
+
+		.biomarker-accordion-item.open {
+			border-color: var(--accent-blue);
+			background: rgba(4, 25, 45, 0.7);
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+		}
+
+		.biomarker-accordion-header {
+			width: 100%;
+			padding: 18px 24px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 18px;
+			cursor: pointer;
+			user-select: none;
+			transition: background 0.15s ease;
+		}
+
+		.biomarker-header-left {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			flex: 1;
+			min-width: 0;
+		}
+
+		.biomarker-number-badge {
+			font-size: 12px;
+			font-weight: 700;
+			color: var(--accent-blue);
+			background: rgba(77, 163, 255, 0.15);
+			padding: 4px 8px;
+			border-radius: 6px;
+			min-width: 32px;
+			text-align: center;
+		}
+
+		.biomarker-name-title {
+			font-size: 16.5px;
+			font-weight: 600;
+			color: #ffffff;
+			letter-spacing: -0.01em;
+		}
+
+		.biomarker-header-badges {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex-shrink: 0;
+		}
+
+		.badge-therapy {
+			background: rgba(0, 85, 255, 0.25);
+			color: #85B8FF;
+			font-size: 12px;
+			font-weight: 500;
+			padding: 4px 10px;
+			border-radius: 999px;
+			border: 1px solid rgba(0, 85, 255, 0.35);
+		}
+
+		.badge-disease-summary {
+			background: rgba(255, 255, 255, 0.08);
+			color: rgba(255, 255, 255, 0.78);
+			font-size: 12px;
+			font-weight: 400;
+			padding: 4px 10px;
+			border-radius: 999px;
+			max-width: 280px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.biomarker-chevron-icon {
+			width: 20px;
+			height: 20px;
+			flex-shrink: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: var(--accent-blue);
+			transition: transform 0.25s ease;
+		}
+
+		.biomarker-accordion-item.open .biomarker-chevron-icon {
+			transform: rotate(180deg);
+		}
+
+		.biomarker-accordion-item.open .biomarker-name-title {
+			color: var(--accent-blue);
+		}
+
+		/* Expanded Content Panel */
+		.biomarker-accordion-content {
+			display: none;
+			padding: 0 24px 24px 24px;
+			border-top: 1px solid rgba(255, 255, 255, 0.08);
+			animation: expandFadeIn 0.25s ease-out;
+		}
+
+		.biomarker-accordion-item.open .biomarker-accordion-content {
+			display: block;
+		}
+
+		@keyframes expandFadeIn {
+			from { opacity: 0; transform: translateY(-4px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		.biomarker-details-grid {
+			display: grid;
+			grid-template-columns: 2fr 1fr;
+			gap: 24px;
+			margin-top: 18px;
+			align-items: center;
+		}
+
+		.biomarker-details-info {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.biomarker-field-row {
+			display: flex;
+			align-items: baseline;
+			gap: 12px;
+			font-size: 14px;
+			line-height: 1.5;
+		}
+
+		.biomarker-field-label {
+			font-weight: 600;
+			color: rgba(255, 255, 255, 0.6);
+			min-width: 130px;
+			font-size: 12.5px;
+			text-transform: uppercase;
+			letter-spacing: 0.03em;
+		}
+
+		.biomarker-field-val {
+			color: rgba(255, 255, 255, 0.95);
+		}
+
+		.biomarker-desc-text {
+			font-size: 14px;
+			color: rgba(255, 255, 255, 0.85);
+			line-height: 1.6;
+			background: rgba(0, 0, 0, 0.22);
+			border-left: 3px solid var(--accent-blue);
+			padding: 10px 14px;
+			border-radius: 0 8px 8px 0;
+			margin-top: 4px;
+		}
+
+		.biomarker-action-col {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			justify-content: center;
+		}
+
+		.btn-open-dashboard {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background-color: var(--citeline-blue);
+			color: #ffffff;
+			font-size: 14px;
+			font-weight: 600;
+			padding: 12px 24px;
+			border-radius: 999px;
+			box-shadow: 0 4px 14px rgba(0, 85, 255, 0.35);
+			transition: all 0.2s ease;
+			white-space: nowrap;
+		}
+
+		.btn-open-dashboard:hover {
+			background-color: var(--citeline-blue-hover);
+			transform: translateY(-2px);
+			box-shadow: 0 6px 18px rgba(0, 85, 255, 0.5);
+			color: #ffffff;
+		}
+
+		.btn-open-dashboard svg {
+			width: 14px;
+			height: 14px;
+			fill: currentColor;
+		}
+
+		/* Empty Filter State */
+		.no-biomarkers-msg {
+			display: none;
+			text-align: center;
+			padding: 40px;
+			background: rgba(255, 255, 255, 0.04);
+			border-radius: 12px;
+			color: var(--citeline-text-muted);
+		}
+
+		/* ==================== 5. PLANNING INTELLIGENCE (#14123B FULL-WIDTH) ==================== */
+		.planning-section {
+			width: 100%;
+			background-color: #14123B;
+			padding: 88px 0 100px;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+		}
+
+		.planning-inner {
+			max-width: 1240px;
+			margin: 0 auto;
+			padding: 0 24px;
+		}
+
+		.planning-header {
+			text-align: center;
+			max-width: 820px;
+			margin: 0 auto 56px;
+		}
+
+		.planning-header h2 {
+			font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			color: #ffffff;
+			line-height: 1.22;
+			margin: 0 0 14px 0;
+		}
+
+		.planning-header p {
+			font-size: 16px;
+			color: rgba(255, 255, 255, 0.8);
+			line-height: 1.6;
+			margin: 0;
+		}
+
+		.planning-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 24px;
+		}
+
+		.planning-card {
+			background: #1C194D;
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			border-radius: 16px;
+			padding: 30px 26px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+			transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		.planning-card:hover {
+			transform: translateY(-4px);
+			border-color: rgba(77, 163, 255, 0.35);
+			box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+		}
+
+		.planning-card-icon {
+			width: 52px;
+			height: 52px;
+			border-radius: 12px;
+			background: rgba(77, 163, 255, 0.12);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 20px;
+		}
+
+		.planning-card-icon img {
+			width: 32px;
+			height: 32px;
+			object-fit: contain;
+		}
+
+		.planning-card-title {
+			font-size: 19px;
+			font-weight: 700;
+			color: #ffffff;
+			margin: 0 0 10px 0;
+			letter-spacing: -0.01em;
+		}
+
+		.planning-card-desc {
+			font-size: 14.5px;
+			color: rgba(255, 255, 255, 0.78);
+			line-height: 1.6;
+			margin: 0;
+		}
+
+		/* ==================== 6. MINIMAL FOOTER ==================== */
+		footer.site-footer {
+			background-color: var(--citeline-navy-dark);
+			border-top: 1px solid rgba(255, 255, 255, 0.08);
+			padding: 40px 24px;
+			text-align: center;
+			color: var(--citeline-text-muted);
+			font-size: 13.5px;
+		}
+
+		.footer-inner {
+			max-width: 1240px;
+			margin: 0 auto;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 14px;
+		}
+
+		.footer-logo {
+			height: 34px;
+			width: auto;
+			opacity: 0.9;
+		}
+
+		/* ==================== RESPONSIVE DESIGN ==================== */
+		@media (max-width: 1024px) {
+			.metrics-grid {
+				grid-template-columns: repeat(2, 1fr);
+			}
+			.planning-grid {
+				grid-template-columns: repeat(2, 1fr);
+			}
+			.biomarker-details-grid {
+				grid-template-columns: 1fr;
+				gap: 18px;
+			}
+			.biomarker-action-col {
+				align-items: flex-start;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.header-container {
+				padding: 0 18px;
+			}
+			.header-logo-img {
+				height: 36px;
+			}
+			.hero-section {
+				min-height: 440px;
+				padding: 64px 20px;
+			}
+			.metrics-grid {
+				grid-template-columns: 1fr 1fr;
+				gap: 12px;
+			}
+			.metric-card {
+				padding: 18px 12px;
+			}
+			.metric-number {
+				font-size: 1.9rem;
+			}
+			.metric-label {
+				font-size: 13px;
+			}
+			.portfolio-section, .planning-section {
+				padding: 60px 0 72px;
+			}
+			.biomarker-header-badges {
+				display: none;
+			}
+			.biomarker-header-left {
+				gap: 10px;
+			}
+			.biomarker-name-title {
+				font-size: 15px;
+			}
+			.planning-grid {
+				grid-template-columns: 1fr;
+				gap: 18px;
+			}
+			.biomarker-field-row {
+				flex-direction: column;
+				gap: 2px;
+			}
+			.biomarker-field-label {
+				min-width: unset;
+			}
+		}
+
+		@media (max-width: 480px) {
+			.metrics-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+		/* ==================== 7. NEO CHATBOT STYLES ==================== */
+		.neo-widget-container {
+			position: fixed;
+			bottom: 24px;
+			right: 24px;
+			z-index: 99999;
+			font-family: 'Lexend', 'Roboto', sans-serif;
+		}
+
+		/* Tooltip Prompt */
+		.neo-tooltip {
+			position: absolute;
+			bottom: 70px;
+			right: 0;
+			background: linear-gradient(135deg, #0A3258 0%, #061D33 100%);
+			border: 1px solid rgba(77, 163, 255, 0.35);
+			color: #ffffff;
+			font-size: 13px;
+			padding: 8px 14px;
+			border-radius: 20px;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			white-space: nowrap;
+			animation: tooltipBounce 3s infinite ease-in-out;
+			cursor: pointer;
+		}
+
+		.neo-tooltip strong {
+			color: var(--accent-blue);
+		}
+
+		.neo-tooltip-close {
+			background: none;
+			border: none;
+			color: rgba(255, 255, 255, 0.6);
+			cursor: pointer;
+			font-size: 15px;
+			padding: 0;
+			line-height: 1;
+		}
+
+		.neo-tooltip-close:hover {
+			color: #ffffff;
+		}
+
+		@keyframes tooltipBounce {
+			0%, 100% { transform: translateY(0); }
+			50% { transform: translateY(-5px); }
+		}
+
+		/* Floating Launch Button */
+		.neo-launch-btn {
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, #0055FF 0%, #002B66 100%);
+			border: 2px solid rgba(77, 163, 255, 0.5);
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: relative;
+			box-shadow: 0 8px 28px rgba(0, 85, 255, 0.45);
+			transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+		}
+
+		.neo-launch-btn:hover {
+			transform: scale(1.08) translateY(-2px);
+			box-shadow: 0 12px 34px rgba(0, 85, 255, 0.65);
+			border-color: #00E5FF;
+		}
+
+		.neo-bot-icon {
+			width: 36px;
+			height: 36px;
+			transition: transform 0.3s ease;
+		}
+
+		.neo-launch-btn:hover .neo-bot-icon {
+			transform: rotate(5deg) scale(1.05);
+		}
+
+		.neo-status-dot {
+			position: absolute;
+			top: 2px;
+			right: 2px;
+			width: 14px;
+			height: 14px;
+			background-color: #00E676;
+			border: 2.5px solid #001E38;
+			border-radius: 50%;
+			animation: statusPulse 2s infinite;
+		}
+
+		@keyframes statusPulse {
+			0% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
+			70% { box-shadow: 0 0 0 7px rgba(0, 230, 118, 0); }
+			100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+		}
+
+		/* Chat Panel Modal */
+		.neo-chat-panel {
+			position: absolute;
+			bottom: 74px;
+			right: 0;
+			width: 380px;
+			max-width: calc(100vw - 36px);
+			height: 530px;
+			max-height: calc(100vh - 110px);
+			background: #06192C;
+			border: 1px solid rgba(77, 163, 255, 0.28);
+			border-radius: 20px;
+			box-shadow: 0 20px 50px rgba(0, 10, 25, 0.75);
+			display: flex;
+			flex-direction: column;
+			overflow: hidden;
+			opacity: 0;
+			pointer-events: none;
+			transform: translateY(20px) scale(0.95);
+			transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		.neo-chat-panel.active {
+			opacity: 1;
+			pointer-events: auto;
+			transform: translateY(0) scale(1);
+		}
+
+		/* Chat Header */
+		.neo-chat-header {
+			background: linear-gradient(135deg, #0A2F54 0%, #06192C 100%);
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			padding: 14px 18px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.neo-header-info {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.neo-header-avatar {
+			width: 38px;
+			height: 38px;
+			border-radius: 12px;
+			background: rgba(0, 85, 255, 0.25);
+			border: 1px solid rgba(77, 163, 255, 0.4);
+			display: grid;
+			place-items: center;
+		}
+
+		.neo-header-name {
+			font-size: 15px;
+			font-weight: 700;
+			color: #ffffff;
+			margin: 0;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.neo-bot-badge {
+			font-size: 9px;
+			background: var(--citeline-blue);
+			color: #ffffff;
+			padding: 2px 6px;
+			border-radius: 4px;
+			letter-spacing: 0.05em;
+		}
+
+		.neo-header-status {
+			font-size: 11px;
+			color: var(--citeline-text-muted);
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			margin-top: 1px;
+		}
+
+		.neo-live-indicator {
+			width: 6px;
+			height: 6px;
+			border-radius: 50%;
+			background-color: #00E676;
+			display: inline-block;
+		}
+
+		.neo-header-actions {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.neo-icon-btn {
+			background: rgba(255, 255, 255, 0.08);
+			border: 1px solid rgba(255, 255, 255, 0.12);
+			color: rgba(255, 255, 255, 0.75);
+			width: 30px;
+			height: 30px;
+			border-radius: 8px;
+			display: grid;
+			place-items: center;
+			cursor: pointer;
+			transition: all 0.15s ease;
+		}
+
+		.neo-icon-btn:hover {
+			background: rgba(255, 255, 255, 0.18);
+			color: #ffffff;
+		}
+
+		/* Message Stream */
+		.neo-messages-stream {
+			flex: 1;
+			padding: 16px;
+			overflow-y: auto;
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+			background: radial-gradient(circle at 50% 0%, rgba(10, 47, 84, 0.35) 0%, transparent 70%);
+		}
+
+		.neo-msg {
+			display: flex;
+			flex-direction: column;
+			max-width: 86%;
+			animation: msgFadeIn 0.25s ease-out;
+		}
+
+		@keyframes msgFadeIn {
+			from { opacity: 0; transform: translateY(6px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+		.neo-msg-assistant {
+			align-self: flex-start;
+		}
+
+		.neo-msg-user {
+			align-self: flex-end;
+		}
+
+		.neo-msg-bubble {
+			padding: 12px 15px;
+			font-size: 13.5px;
+			line-height: 1.55;
+		}
+
+		.neo-msg-assistant .neo-msg-bubble {
+			background: rgba(255, 255, 255, 0.065);
+			border: 1px solid rgba(255, 255, 255, 0.12);
+			color: rgba(255, 255, 255, 0.94);
+			border-radius: 14px 14px 14px 3px;
+		}
+
+		.neo-msg-user .neo-msg-bubble {
+			background: var(--citeline-blue);
+			color: #ffffff;
+			border-radius: 14px 14px 3px 14px;
+			box-shadow: 0 4px 12px rgba(0, 85, 255, 0.3);
+		}
+
+		.neo-msg-bubble strong {
+			color: var(--accent-blue);
+		}
+
+		.neo-msg-user .neo-msg-bubble strong {
+			color: #ffffff;
+		}
+
+		.neo-biolink-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			background: rgba(77, 163, 255, 0.18);
+			border: 1px solid rgba(77, 163, 255, 0.35);
+			color: #85B8FF;
+			font-size: 11.5px;
+			font-weight: 600;
+			padding: 4px 10px;
+			border-radius: 999px;
+			margin-top: 8px;
+			text-decoration: none;
+			transition: all 0.15s ease;
+		}
+
+		.neo-biolink-badge:hover {
+			background: var(--citeline-blue);
+			color: #ffffff;
+			border-color: var(--citeline-blue);
+		}
+
+		/* Quick Chips */
+		.neo-quick-chips {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+			margin-top: 6px;
+		}
+
+		.neo-chip-btn {
+			background: rgba(255, 255, 255, 0.07);
+			border: 1px solid rgba(255, 255, 255, 0.14);
+			color: rgba(255, 255, 255, 0.85);
+			font-size: 11.5px;
+			padding: 5px 10px;
+			border-radius: 999px;
+			cursor: pointer;
+			transition: all 0.15s ease;
+			font-family: inherit;
+		}
+
+		.neo-chip-btn:hover {
+			background: rgba(77, 163, 255, 0.22);
+			border-color: var(--accent-blue);
+			color: #ffffff;
+		}
+
+		/* Input Form */
+		.neo-chat-inputform {
+			background: #041221;
+			border-top: 1px solid rgba(255, 255, 255, 0.08);
+			padding: 10px 14px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.neo-input-field {
+			flex: 1;
+			background: rgba(255, 255, 255, 0.06);
+			border: 1px solid rgba(255, 255, 255, 0.14);
+			border-radius: 999px;
+			padding: 9px 16px;
+			color: #ffffff;
+			font-size: 13px;
+			font-family: inherit;
+			outline: none;
+			transition: border-color 0.15s ease;
+		}
+
+		.neo-input-field:focus {
+			border-color: var(--accent-blue);
+			background: rgba(255, 255, 255, 0.09);
+		}
+
+		.neo-input-field::placeholder {
+			color: rgba(255, 255, 255, 0.4);
+		}
+
+		.neo-send-btn {
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			background: var(--citeline-blue);
+			border: none;
+			color: #ffffff;
+			display: grid;
+			place-items: center;
+			cursor: pointer;
+			transition: all 0.15s ease;
+			flex-shrink: 0;
+		}
+
+		.neo-send-btn:hover {
+			background: var(--citeline-blue-hover);
+			transform: scale(1.05);
+		}
+	</style>
+</head>
+<body>
+
+	<!-- ==================== 1. HEADER SECTION (LOGO ONLY) ==================== -->
+	<header class="site-header">
+		<div class="header-container">
+			<a href="#top" class="header-logo-link" aria-label="BioIntel Home">
+				<img src="BioIntel_logo.png" alt="BioIntel Logo" class="header-logo-img" onerror="this.onerror=null; this.src='https://placehold.co/180x42/001E38/4DA3FF?text=BioIntel';">
+			</a>
+		</div>
+	</header>
+
+	<!-- ==================== 2. HERO SECTION WITH BACKGROUND VIDEO ==================== -->
+	<main id="top">
+		<section class="hero-section" aria-label="Hero Introduction">
+			<!-- Video Background -->
+			<video autoplay muted loop playsinline class="hero-video-bg">
+				<source src="Herosection_video.mp4" type="video/mp4">
+			</video>
+			<div class="hero-overlay"></div>
+
+			<!-- Centered Content -->
+			<div class="hero-content">
+				<h1 class="hero-title">
+					The clinical trial intelligence behind <span>better study design</span>
+				</h1>
+				<p class="hero-subtitle">
+					BioIntel combines trusted trial intelligence, AI-enabled analytics, and performance benchmarks to help teams plan with greater confidence.
+				</p>
+				<div>
+					<a href="#portfolio" class="hero-cta-btn">
+						Explore Biomarkers
+						<svg width="14" height="14" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ==================== 3. FOUR METRICS CARDS (ONE ROW) ==================== -->
+		<section class="metrics-section" aria-label="Key Clinical Figures">
+			<div class="metrics-container">
+				<div class="metrics-heading">
+					<h2>The Numbers That Matter</h2>
+					<p>Empowering trial sponsors and researchers with authoritative clinical evidence</p>
+				</div>
+				<div class="metrics-grid">
+					<!-- Card 1 -->
+					<div class="metric-card">
+						<div class="metric-number">17</div>
+						<div class="metric-label">Biomarkers Analysed</div>
+					</div>
+					<!-- Card 2 -->
+					<div class="metric-card">
+						<div class="metric-number">8</div>
+						<div class="metric-label">Therapeutic Areas</div>
+					</div>
+					<!-- Card 3 -->
+					<div class="metric-card">
+						<div class="metric-number">150+</div>
+						<div class="metric-label">Clinical Trials</div>
+					</div>
+					<!-- Card 4 -->
+					<div class="metric-card">
+						<div class="metric-number">500+</div>
+						<div class="metric-label">Publications</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ==================== 4. COMPREHENSIVE INTELLIGENCE PORTFOLIO (#082B4B FULL-WIDTH) ==================== -->
+		<section class="portfolio-section" id="portfolio" aria-label="Comprehensive Intelligence Portfolio">
+			<div class="portfolio-inner">
+				<div class="portfolio-header">
+					<span class="portfolio-badge">Comprehensive Intelligence Portfolio</span>
+					<h2>Explore 17 Precision Biomarkers</h2>
+					<p>Click any biomarker below to open its dedicated analytical dashboard populated live from our clinical intelligence database.</p>
+				</div>
+
+				<!-- Therapy Filter Tabs -->
+				<div class="therapy-tabs-wrapper">
+					<div class="therapy-tabs" id="therapyTabs" role="tablist">
+						<button class="therapy-tab-btn active" data-therapy="all" role="tab" aria-selected="true">
+							All Therapies <span class="tab-count">17</span>
+						</button>
+						<button class="therapy-tab-btn" data-therapy="neurology" role="tab" aria-selected="false">
+							Neurology <span class="tab-count">3</span>
+						</button>
+						<button class="therapy-tab-btn" data-therapy="oncology" role="tab" aria-selected="false">
+							Oncology <span class="tab-count">4</span>
+						</button>
+						<button class="therapy-tab-btn" data-therapy="cardiology" role="tab" aria-selected="false">
+							Cardiology <span class="tab-count">3</span>
+						</button>
+						<button class="therapy-tab-btn" data-therapy="hepatology" role="tab" aria-selected="false">
+							Hepatology <span class="tab-count">1</span>
+						</button>
+						<button class="therapy-tab-btn" data-therapy="metabolic" role="tab" aria-selected="false">
+							Metabolic <span class="tab-count">2</span>
+						</button>
+						<button class="therapy-tab-btn" data-therapy="nephrology" role="tab" aria-selected="false">
+							Nephrology <span class="tab-count">3</span>
+						</button>
+						<button class="therapy-tab-btn" data-therapy="digital-health" role="tab" aria-selected="false">
+							Digital Health <span class="tab-count">1</span>
+						</button>
+					</div>
+				</div>
+
+				<!-- Biomarker Lengthy List (Accordion) -->
+				<div class="biomarker-list-container" id="biomarkerAccordionList">
+					<!-- Item 1: Plasma p-tau217 -->
+					<div class="biomarker-accordion-item" data-therapy="neurology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">01</span>
+								<span class="biomarker-name-title">Plasma p-tau217</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Neurology</span>
+								<span class="badge-disease-summary">Alzheimer's Disease & MCI</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Neurology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Plasma Phosphorylated Tau 217 (p-tau217)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Alzheimer's Disease (AD) & Mild Cognitive Impairment (MCI)</span>
+									</div>
+									<div class="biomarker-desc-text">
+										High-accuracy blood-based biomarker reflecting brain amyloid-beta plaque deposition and neurofibrillary tangle pathology for early patient stratification.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=plasma-p-tau217" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 2: α-Synuclein seed amplification -->
+					<div class="biomarker-accordion-item" data-therapy="neurology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">02</span>
+								<span class="biomarker-name-title">α-Synuclein Seed Amplification (SAA)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Neurology</span>
+								<span class="badge-disease-summary">Parkinson's Disease & Synucleinopathies</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Neurology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Alpha-Synuclein Seed Amplification Assay (αSyn-SAA)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Parkinson's Disease, Lewy Body Dementia & Multiple System Atrophy</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Ultrasensitive biofluid seed amplification detecting pathogenic misfolded alpha-synuclein conformers prior to irreversible dopaminergic loss.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=alpha-synuclein-seed-amplification" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 3: Serum neurofilament light (NfL) -->
+					<div class="biomarker-accordion-item" data-therapy="neurology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">03</span>
+								<span class="biomarker-name-title">Serum Neurofilament Light (sNfL)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Neurology</span>
+								<span class="badge-disease-summary">Multiple Sclerosis, ALS & Neurodegeneration</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Neurology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Neurofilament Light Chain (NfL)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Multiple Sclerosis, Amyotrophic Lateral Sclerosis & Traumatic Brain Injury</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Pan-neurodegenerative circulating structural biomarker tracking active neuroaxonal injury, therapeutic efficacy, and flare monitoring.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=serum-neurofilament-light-nfl" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 4: ctDNA minimal residual disease -->
+					<div class="biomarker-accordion-item" data-therapy="oncology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">04</span>
+								<span class="biomarker-name-title">ctDNA Minimal Residual Disease (MRD)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Oncology</span>
+								<span class="badge-disease-summary">Colorectal, Breast & Lung Cancers</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Oncology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Circulating Tumor DNA Minimal Residual Disease (ctDNA MRD)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Colorectal, Breast, Lung & Solid Tumors (Post-Resection Surveillance)</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Personalized ultra-deep genomic sequencing capturing occult molecular recurrence months prior to radiological relapse to guide adjuvant therapy.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=ctdna-minimal-residual-disease" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 5: Multi-cancer early detection (cfDNA methylation) -->
+					<div class="biomarker-accordion-item" data-therapy="oncology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">05</span>
+								<span class="biomarker-name-title">Multi-Cancer Early Detection (MCED cfDNA Methylation)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Oncology</span>
+								<span class="badge-disease-summary">Pan-Cancer Multi-Organ Early Screening</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Oncology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Cell-Free DNA Targeted Methylation Multi-Cancer Panel</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Over 50 Cancer Types (Pan-Cancer Early Diagnosis & Tissue of Origin)</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Epigenetic cfDNA methylation patterns enabling broad early-stage malignant signal detection and high-accuracy anatomic localization.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=multi-cancer-early-detection-cfdna-methylation" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 6: Lipoprotein(a) -->
+					<div class="biomarker-accordion-item" data-therapy="cardiology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">06</span>
+								<span class="biomarker-name-title">Lipoprotein(a) [Lp(a)]</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Cardiology</span>
+								<span class="badge-disease-summary">Atherosclerosis & Aortic Valve Stenosis</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Cardiology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Lipoprotein(a) [Lp(a)]</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Coronary Artery Disease, Stroke & Calcific Aortic Stenosis</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Genetically determined causal cardiovascular risk factor driving residual prothrombotic and proatherogenic vascular burden.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=lipoproteina" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 7: Inflammation markers (hsCRP, IL-6) -->
+					<div class="biomarker-accordion-item" data-therapy="cardiology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">07</span>
+								<span class="biomarker-name-title">Inflammation Panel (hsCRP, Interleukin-6)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Cardiology</span>
+								<span class="badge-disease-summary">Atherosclerosis & Residual Inflammatory Risk</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Cardiology & Immunology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">High-Sensitivity C-Reactive Protein (hsCRP) & Interleukin-6 (IL-6)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Residual Inflammatory Cardiovascular Risk & Systemic Vascular Inflammation</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Circulating inflammatory biomarkers pinpointing active arterial wall inflammation and selecting candidates for targeted immunomodulatory agents.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=inflammation-markers-hscrp-il-6" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 8: Non-invasive fibrosis panels -->
+					<div class="biomarker-accordion-item" data-therapy="hepatology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">08</span>
+								<span class="biomarker-name-title">Non-Invasive Fibrosis Panels (ELF, FIB-4, FAST)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Hepatology</span>
+								<span class="badge-disease-summary">MASH / NASH & Liver Cirrhosis</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Hepatology & Gastroenterology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Enhanced Liver Fibrosis (ELF) & Multi-Analyte Hepatic Panels</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Metabolic Dysfunction-Associated Steatohepatitis (MASH / NASH)</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Circulating extracellular matrix turnover biomarkers replacing invasive biopsy to accurately stage moderate-to-advanced hepatic fibrogenesis.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=non-invasive-fibrosis-panels" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 9: Islet autoantibody staging -->
+					<div class="biomarker-accordion-item" data-therapy="metabolic">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">09</span>
+								<span class="biomarker-name-title">Islet Autoantibody Staging (GADA, IA-2A, ZnT8A)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Metabolic</span>
+								<span class="badge-disease-summary">Presymptomatic Stage 1 & 2 Type 1 Diabetes</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Metabolic & Endocrinology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Multiple Islet Autoantibodies (GADA, IA-2A, ZnT8A, IAA)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Presymptomatic Type 1 Diabetes (T1D Early Staging)</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Serological autoantibody panel quantifying progressive autoimmune beta-cell loss to enroll patients in disease-modifying immunotherapies.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=islet-autoantibody-staging" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 10: Cystatin C eGFR + albuminuria -->
+					<div class="biomarker-accordion-item" data-therapy="nephrology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">10</span>
+								<span class="biomarker-name-title">Cystatin C eGFR & Urinary Albuminuria</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Nephrology</span>
+								<span class="badge-disease-summary">Chronic Kidney Disease (CKD)</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Nephrology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Cystatin C-based eGFR (eGFRcys) & Urine Albumin-to-Creatinine Ratio (uACR)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Chronic Kidney Disease (CKD) & Diabetic Kidney Disease (DKD)</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Muscle-mass-independent filtration marker establishing true glomerular function and classifying renal progression risk.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=cystatin-c-egfr-albuminuria" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 11: Plasma Proteomic Risk Signatures -->
+					<div class="biomarker-accordion-item" data-therapy="cardiology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">11</span>
+								<span class="biomarker-name-title">Plasma Proteomic Risk Signatures</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Cardiology</span>
+								<span class="badge-disease-summary">Multisystem Cardiometabolic & Mortality Risk</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Cardiology & Multi-Omics</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">High-Plex Multiplexed Circulating Proteomic Arrays</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Complex Cardiometabolic Syndrome, Heart Failure & Biological Ageing</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Aptamer and proximity extension proteomic signatures forecasting 5- to 10-year major adverse outcomes across complex disease states.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=plasma-proteomic-risk-signatures" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 12: Digital Biomarkers -->
+					<div class="biomarker-accordion-item" data-therapy="digital-health">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">12</span>
+								<span class="biomarker-name-title">Continuous Sensor & Mobile Digital Biomarkers</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Digital Health</span>
+								<span class="badge-disease-summary">Parkinson's Motor Symptoms & Cognitive Decline</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Digital Health & Neurology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Wearable Actigraphy & Smartphone Cognitive Digital Phenotyping</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Parkinson's Disease (Bradykinesia, Tremor) & Alzheimer's Preclinical Decline</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Continuous real-world objective physiological telemetry generating dynamic digital endpoints outside clinical site constraints.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=digital-biomarkers" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 13: Circular RNA (circRNA) signatures -->
+					<div class="biomarker-accordion-item" data-therapy="oncology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">13</span>
+								<span class="biomarker-name-title">Circular RNA (circRNA) Signatures</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Oncology</span>
+								<span class="badge-disease-summary">Solid Tumors & Autoimmune Disorders</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Oncology & Immunology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Exosomal Covalently Closed Circular RNA Panels (circRNA)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Hepatocellular, Gastric, Lung Cancers & Systemic Lupus</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Remarkably stable exonuclease-resistant circular transcriptomics functioning as non-invasive biomarkers of tumor growth and immune evasion.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=circular-rna-circrna-signatures" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 14: Matrix-remodelling associated protein 5 (MXRA5) -->
+					<div class="biomarker-accordion-item" data-therapy="oncology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">14</span>
+								<span class="biomarker-name-title">Matrix-Remodelling Associated Protein 5 (MXRA5)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Oncology</span>
+								<span class="badge-disease-summary">Non-Small Cell Lung & Colorectal Cancer</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Oncology</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Matrix-Remodelling Associated 5 Glycoprotein (MXRA5)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Non-Small Cell Lung Cancer (NSCLC) & Colorectal Malignancies</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Extracellular matrix remodeling biomarker mediating epithelial-mesenchymal transition (EMT), invasive capacity, and poor prognostic phenotype.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=matrix-remodelling-associated-protein-5-mxra5" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 15: Blood-based DNA methylation risk score -->
+					<div class="biomarker-accordion-item" data-therapy="metabolic">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">15</span>
+								<span class="biomarker-name-title">Blood-Based DNA Methylation Risk Score (Epigenetic Clocks)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Metabolic</span>
+								<span class="badge-disease-summary">Biological Aging & Cardiometabolic Vulnerability</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Metabolic & Epigenetics</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Leukocyte Epigenetic DNA Methylation Risk Profile (GrimAge / DNAm Clocks)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Accelerated Biological Ageing, Chronic Metabolic Dysfunction & Frailty</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Epigenetic aging algorithms measuring cumulative systemic stress, chronic exposure damage, and clinical morbidity hazards.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=blood-based-dna-methylation-risk-score" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 16: Urinary metabolomic signatures -->
+					<div class="biomarker-accordion-item" data-therapy="nephrology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">16</span>
+								<span class="biomarker-name-title">Urinary Metabolomic Signatures</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Nephrology</span>
+								<span class="badge-disease-summary">Diabetic Kidney Disease & Tubular Dysfunction</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Nephrology & Metabolic</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">High-Resolution LC-MS Urine Metabolomic Fingerprint</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Diabetic Kidney Disease (DKD) & Subclinical Renal Tubular Impairment</span>
+									</div>
+									<div class="biomarker-desc-text">
+										High-dimensional mass spectrometry profiling capturing subtle mitochondrial TCA cycle and organic acid shifts preceding overt proteinuria.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=urinary-metabolomic-signatures" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Item 17: Urinary clusterin (uCLU) -->
+					<div class="biomarker-accordion-item" data-therapy="nephrology">
+						<div class="biomarker-accordion-header" role="button" tabindex="0">
+							<div class="biomarker-header-left">
+								<span class="biomarker-number-badge">17</span>
+								<span class="biomarker-name-title">Urinary Clusterin (uCLU)</span>
+							</div>
+							<div class="biomarker-header-badges">
+								<span class="badge-therapy">Nephrology</span>
+								<span class="badge-disease-summary">Acute Kidney Injury (AKI) & Drug Toxicity</span>
+							</div>
+							<div class="biomarker-chevron-icon">
+								<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor"><path d="M207.029 381.476L12.686 187.132c-9.373-9.373-9.373-24.569 0-33.941l22.667-22.667c9.357-9.357 24.522-9.375 33.901-.04L224 284.505l154.745-154.021c9.379-9.335 24.544-9.317 33.901.04l22.667 22.667c9.373 9.373 9.373 24.569 0 33.941L240.971 381.476c-9.373 9.372-24.569 9.372-33.942 0z"/></svg>
+							</div>
+						</div>
+						<div class="biomarker-accordion-content">
+							<div class="biomarker-details-grid">
+								<div class="biomarker-details-info">
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Therapy Area</span>
+										<span class="biomarker-field-val">Nephrology & Drug Safety</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Biomarker Name</span>
+										<span class="biomarker-field-val font-semibold">Urinary Clusterin (uCLU / Apolipoprotein J)</span>
+									</div>
+									<div class="biomarker-field-row">
+										<span class="biomarker-field-label">Target Disease</span>
+										<span class="biomarker-field-val">Drug-Induced Kidney Injury (DIKI) & Acute Tubular Necrosis</span>
+									</div>
+									<div class="biomarker-desc-text">
+										Sensitive urinary glycoprotein rapidly shed by proximal/distal tubular epithelial cells upon acute ischemic or pharmaceutical nephrotoxicity.
+									</div>
+								</div>
+								<div class="biomarker-action-col">
+									<a href="dashboard.html?biomarker=urinary-clusterin-uclu" class="btn-open-dashboard">
+										Open Biomarker Dashboard
+										<svg viewBox="0 0 512 512"><path d="M432 320H400a16 16 0 0 0-16 16v96H64V128h96a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16H48A48 48 0 0 0 0 112v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V336a16 16 0 0 0-16-16zM488 0H360c-21.37 0-32.05 25.91-17 41l44.3 44.3-193.3 193.3a16 16 0 0 0 0 22.6l22.6 22.6a16 16 0 0 0 22.6 0L432 120.6l44.3 44.3c15.15 15.15 41.1-4.41 41.1-27V24a24 24 0 0 0-24-24z"/></svg>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="no-biomarkers-msg" id="noBiomarkersMsg">
+						No biomarkers found matching this therapeutic area.
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ==================== 5. PLANNING INTELLIGENCE (#14123B FULL-WIDTH) ==================== -->
+		<section class="planning-section" aria-label="Clinical Trial Intelligence">
+			<div class="planning-inner">
+				<div class="planning-header">
+					<h2>Clinical trial intelligence built for better planning</h2>
+					<p>End-to-end evidence synthesis driving clinical trial success across every milestone</p>
+				</div>
+				<div class="planning-grid">
+					<!-- Box 1 -->
+					<div class="planning-card">
+						<div class="planning-card-icon">
+							<img loading="lazy" decoding="async" src="https://citeline.com/wp-content/uploads/2026/09/rgb_clinical_negative_therapeutics_records.png" alt="Curated trial intelligence" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1C194D/4DA3FF?text=Data';">
+						</div>
+						<h3 class="planning-card-title">Curated trial intelligence</h3>
+						<p class="planning-card-desc">Discover all 17 biomarkers with structured clinical registry endpoints, validation stages, and verified cohorts.</p>
+					</div>
+
+					<!-- Box 2 -->
+					<div class="planning-card">
+						<div class="planning-card-icon">
+							<img loading="lazy" decoding="async" src="https://citeline.com/wp-content/uploads/2026/09/rgb_clinical_positivenegative_data_and_metrics_comparative_development.png" alt="Eligibility and patient detail" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1C194D/4DA3FF?text=Patients';">
+						</div>
+						<h3 class="planning-card-title">Eligibility and patient detail</h3>
+						<p class="planning-card-desc">Analyze global trial trends, patient recruitment criteria, inclusion cutoffs, and target diagnostic subpopulations.</p>
+					</div>
+
+					<!-- Box 3 -->
+					<div class="planning-card">
+						<div class="planning-card-icon">
+							<img loading="lazy" decoding="async" src="https://citeline.com/wp-content/uploads/2026/09/rgb_clinical_negative_extras_biomedtracked.png" alt="Endpoints and outcomes" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1C194D/4DA3FF?text=Outcomes';">
+						</div>
+						<h3 class="planning-card-title">Endpoints and outcomes</h3>
+						<p class="planning-card-desc">Assess market momentum, primary surrogate endpoints, diagnostic sensitivity/specificity, and regulatory precedents.</p>
+					</div>
+
+					<!-- Box 4 -->
+					<div class="planning-card">
+						<div class="planning-card-icon">
+							<img loading="lazy" decoding="async" src="https://citeline.com/wp-content/uploads/2026/10/rgb_clinical_negative_extras_datamonitor_healthcare.png" alt="Competitive trial landscape" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1C194D/4DA3FF?text=Landscape';">
+						</div>
+						<h3 class="planning-card-title">Competitive trial landscape</h3>
+						<p class="planning-card-desc">Track approvals, guideline consensus statements, sponsor pipelines, and diagnostic technology developer footprints.</p>
+					</div>
+
+					<!-- Box 5 -->
+					<div class="planning-card">
+						<div class="planning-card-icon">
+							<img loading="lazy" decoding="async" src="https://citeline.com/wp-content/uploads/2026/10/rgb_clinical_negative_events_calendar_date.png" alt="Trial timelines and milestones" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1C194D/4DA3FF?text=Timeline';">
+						</div>
+						<h3 class="planning-card-title">Trial timelines and milestones</h3>
+						<p class="planning-card-desc">Explore the pipeline, expected readout schedules, interim analyses, and clinical development acceleration paths.</p>
+					</div>
+
+					<!-- Box 6 -->
+					<div class="planning-card">
+						<div class="planning-card-icon">
+							<img loading="lazy" decoding="async" src="https://citeline.com/wp-content/uploads/2026/09/rgb_clinical_negative_therapeutics_sites.png" alt="Global trial footprint" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1C194D/4DA3FF?text=Global';">
+						</div>
+						<h3 class="planning-card-title">Global trial footprint</h3>
+						<p class="planning-card-desc">Uncover key international trial geographies, active investigative sites, diagnostic regional availability, and regulatory territories.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ==================== 7. NEO CLINICAL AI CHATBOT ==================== -->
+	<div class="neo-widget-container" id="neoWidgetContainer">
+		<!-- Tooltip Prompt -->
+		<div class="neo-tooltip" id="neoTooltip">
+			<span>Ask <strong>Neo</strong> · Clinical AI</span>
+			<button class="neo-tooltip-close" id="neoTooltipClose" aria-label="Dismiss tooltip">&times;</button>
+		</div>
+
+		<!-- Floating Launch Button -->
+		<button class="neo-launch-btn" id="neoLaunchBtn" aria-label="Open Neo Clinical AI Chat">
+			<div class="neo-avatar-glow"></div>
+			<!-- Cute Robot SVG -->
+			<svg class="neo-bot-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<!-- Antenna -->
+				<line x1="24" y1="5" x2="24" y2="11" stroke="#4DA3FF" stroke-width="3" stroke-linecap="round"/>
+				<circle cx="24" cy="5" r="3" fill="#00E5FF"/>
+				<!-- Head -->
+				<rect x="8" y="11" width="32" height="24" rx="10" fill="#0A335C" stroke="#4DA3FF" stroke-width="2.5"/>
+				<!-- Ears -->
+				<rect x="4" y="18" width="4" height="10" rx="2" fill="#4DA3FF"/>
+				<rect x="40" y="18" width="4" height="10" rx="2" fill="#4DA3FF"/>
+				<!-- Face Screen -->
+				<rect x="13" y="16" width="22" height="14" rx="6" fill="#00142A"/>
+				<!-- Eyes -->
+				<circle cx="18.5" cy="22.5" r="2.8" fill="#00E5FF" class="neo-eye"/>
+				<circle cx="27.5" cy="22.5" r="2.8" fill="#00E5FF" class="neo-eye"/>
+				<!-- Smile -->
+				<path d="M20 26.5C21 27.5 25 27.5 26 26.5" stroke="#4DA3FF" stroke-width="1.8" stroke-linecap="round"/>
+			</svg>
+			<span class="neo-status-dot"></span>
+		</button>
+
+		<!-- Chat Modal Window -->
+		<div class="neo-chat-panel" id="neoChatPanel" role="dialog" aria-labelledby="neoChatTitle" aria-hidden="true">
+			<!-- Chat Header -->
+			<div class="neo-chat-header">
+				<div class="neo-header-info">
+					<div class="neo-header-avatar">
+						<svg viewBox="0 0 48 48" fill="none" width="26" height="26">
+							<line x1="24" y1="5" x2="24" y2="11" stroke="#4DA3FF" stroke-width="3" stroke-linecap="round"/>
+							<circle cx="24" cy="5" r="3" fill="#00E5FF"/>
+							<rect x="8" y="11" width="32" height="24" rx="10" fill="#0A335C" stroke="#4DA3FF" stroke-width="2.5"/>
+							<rect x="13" y="16" width="22" height="14" rx="6" fill="#00142A"/>
+							<circle cx="18.5" cy="22.5" r="2.5" fill="#00E5FF"/>
+							<circle cx="27.5" cy="22.5" r="2.5" fill="#00E5FF"/>
+							<path d="M20 26.5C21 27.5 25 27.5 26 26.5" stroke="#4DA3FF" stroke-width="1.8" stroke-linecap="round"/>
+						</svg>
+					</div>
+					<div>
+						<h3 id="neoChatTitle" class="neo-header-name">Neo <span class="neo-bot-badge">AI GUIDE</span></h3>
+						<span class="neo-header-status"><span class="neo-live-indicator"></span> BioIntel Knowledge Engine · Online</span>
+					</div>
+				</div>
+				<div class="neo-header-actions">
+					<button class="neo-icon-btn" id="neoResetBtn" title="Reset Conversation" aria-label="Reset chat">
+						<svg width="14" height="14" viewBox="0 0 512 512" fill="currentColor"><path d="M480 256c0 123.4-100.5 224-224 224-49.9 0-96.2-16.3-133.7-44.1l35.8-35.8c27 19.3 59.9 30.9 95.9 30.9 91.5 0 166-74.5 166-166 0-91.5-74.5-166-166-166-47.5 0-90.4 20-120.7 51.9L184 192H32V40l56.5 56.5C131.6 52.8 190.4 32 256 32c123.5 0 224 100.5 224 224z"/></svg>
+					</button>
+					<button class="neo-icon-btn" id="neoCloseBtn" title="Close Chat" aria-label="Close chat">
+						<svg width="14" height="14" viewBox="0 0 384 512" fill="currentColor"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+					</button>
+				</div>
+			</div>
+
+			<!-- Messages Stream -->
+			<div class="neo-messages-stream" id="neoMessagesStream">
+				<div class="neo-msg neo-msg-assistant">
+					<div class="neo-msg-bubble">
+						Hello! I'm <strong>Neo</strong>, your BioIntel clinical intelligence assistant. 👋
+						<br><br>
+						I can provide instant details on all <strong>17 Precision Biomarkers</strong>, <strong>8 Therapeutic Areas</strong>, trial evidence, and our <strong>Emergence Scoring</strong> framework.
+						<br><br>
+						What would you like to investigate?
+					</div>
+				</div>
+
+				<!-- Quick Suggestion Chips -->
+				<div class="neo-quick-chips" id="neoQuickChips">
+					<button class="neo-chip-btn" data-query="What is BioIntel?">💡 What is BioIntel?</button>
+					<button class="neo-chip-btn" data-query="Tell me about Plasma p-tau217">🧠 Plasma p-tau217</button>
+					<button class="neo-chip-btn" data-query="Explain ctDNA MRD in Cancer">🔬 ctDNA MRD in Cancer</button>
+					<button class="neo-chip-btn" data-query="What are the 8 therapeutic areas?">🌐 8 Therapeutic Areas</button>
+					<button class="neo-chip-btn" data-query="How is the Emergence Score calculated?">📊 Emergence Score</button>
+					<button class="neo-chip-btn" data-query="Alpha-synuclein in Parkinson's">⚡ α-Synuclein in Parkinson's</button>
+				</div>
+			</div>
+
+			<!-- Chat Input Bar -->
+			<form class="neo-chat-inputform" id="neoChatForm" onsubmit="return false;">
+				<input type="text" class="neo-input-field" id="neoInputField" placeholder="Ask about any biomarker, trial, or disease..." autocomplete="off">
+				<button type="submit" class="neo-send-btn" id="neoSendBtn" aria-label="Send query">
+					<svg width="15" height="15" viewBox="0 0 512 512" fill="currentColor"><path d="M476 3.2L12.5 270.6c-18.1 10.4-15.8 35.6 2.2 43.2L121 358.4l287.3-253.2c5.5-4.9 13.3 2.6 8.6 8.3L176 407v80.5c0 23.6 28.5 32.9 42.5 15.4l58.2-72.7 122.6 77.3c15.2 9.6 35.1 1.2 37.4-16.7l64-448c2.1-16.3-14.3-28.7-28.7-22.6z"/></svg>
+				</button>
+			</form>
+		</div>
+	</div>
+
+	<!-- ==================== 6. MINIMAL SITE FOOTER ==================== -->
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<img src="BioIntel_logo.png" alt="BioIntel" class="footer-logo" onerror="this.onerror=null; this.style.display='none';">
+			<p>© 2026 BioIntel Clinical Intelligence. All rights reserved. Data curated for research and clinical trial development.</p>
+		</div>
+	</footer>
+
+	<!-- ==================== INTERACTION SCRIPTS ==================== -->
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			// 1. Exclusive Accordion Behavior for Biomarker List
+			const accordionItems = document.querySelectorAll('.biomarker-accordion-item');
+
+			accordionItems.forEach(item => {
+				const header = item.querySelector('.biomarker-accordion-header');
+				header.addEventListener('click', () => {
+					const isOpen = item.classList.contains('open');
+
+					// Exclusive collapse: close all other items
+					accordionItems.forEach(other => {
+						if (other !== item) other.classList.remove('open');
+					});
+
+					// Toggle current item
+					if (isOpen) {
+						item.classList.remove('open');
+					} else {
+						item.classList.add('open');
+					}
+				});
+
+				// Accessibility: allow Enter/Space keyboard toggling
+				header.addEventListener('keydown', (e) => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						header.click();
+					}
+				});
+			});
+
+			// 2. Therapy Area Filter Tabs Interaction
+			const tabButtons = document.querySelectorAll('.therapy-tab-btn');
+			const noMsg = document.getElementById('noBiomarkersMsg');
+
+			tabButtons.forEach(btn => {
+				btn.addEventListener('click', () => {
+					// Update active state on buttons
+					tabButtons.forEach(b => {
+						b.classList.remove('active');
+						b.setAttribute('aria-selected', 'false');
+					});
+					btn.classList.add('active');
+					btn.setAttribute('aria-selected', 'true');
+
+					const selectedTherapy = btn.getAttribute('data-therapy');
+					let visibleCount = 0;
+
+					accordionItems.forEach(item => {
+						const itemTherapy = item.getAttribute('data-therapy');
+						if (selectedTherapy === 'all' || itemTherapy === selectedTherapy) {
+							item.style.display = 'block';
+							visibleCount++;
+						} else {
+							item.style.display = 'none';
+							item.classList.remove('open'); // close hidden items
+						}
+					});
+
+					if (noMsg) {
+						noMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+					}
+				});
+			});
+
+			// ==========================================
+			// 3. NEO CLINICAL AI CHATBOT ENGINE
+			// ==========================================
+			const neoLaunchBtn = document.getElementById('neoLaunchBtn');
+			const neoChatPanel = document.getElementById('neoChatPanel');
+			const neoCloseBtn = document.getElementById('neoCloseBtn');
+			const neoResetBtn = document.getElementById('neoResetBtn');
+			const neoTooltip = document.getElementById('neoTooltip');
+			const neoTooltipClose = document.getElementById('neoTooltipClose');
+			const neoMessagesStream = document.getElementById('neoMessagesStream');
+			const neoChatForm = document.getElementById('neoChatForm');
+			const neoInputField = document.getElementById('neoInputField');
+
+			// Tooltip dismissal
+			if (neoTooltipClose) {
+				neoTooltipClose.addEventListener('click', (e) => {
+					e.stopPropagation();
+					neoTooltip.style.display = 'none';
+				});
+			}
+
+			// Toggle Chat Panel
+			if (neoLaunchBtn && neoChatPanel) {
+				neoLaunchBtn.addEventListener('click', () => {
+					const isActive = neoChatPanel.classList.toggle('active');
+					neoChatPanel.setAttribute('aria-hidden', String(!isActive));
+					if (neoTooltip) neoTooltip.style.display = 'none';
+					if (isActive) {
+						setTimeout(() => neoInputField?.focus(), 200);
+					}
+				});
+			}
+
+			if (neoCloseBtn && neoChatPanel) {
+				neoCloseBtn.addEventListener('click', () => {
+					neoChatPanel.classList.remove('active');
+					neoChatPanel.setAttribute('aria-hidden', 'true');
+				});
+			}
+
+			// Auto-dismiss tooltip after 8s
+			setTimeout(() => {
+				if (neoTooltip && !neoChatPanel.classList.contains('active')) {
+					neoTooltip.style.opacity = '0';
+					setTimeout(() => neoTooltip.style.display = 'none', 400);
+				}
+			}, 9000);
+
+			// Comprehensive Embedded Clinical Knowledge Base
+			const NEO_KNOWLEDGE = [
+				{
+					id: 1,
+					slug: 'plasma-p-tau217',
+					name: 'Plasma p-tau217',
+					aliases: ['p-tau217', 'tau217', 'ptau217', 'alzheimer', 'alzheimers', 'dementia', 'tau', 'mci'],
+					therapy: 'Neurology',
+					disease: "Alzheimer's Disease (AD) & Mild Cognitive Impairment",
+					desc: 'A blood-based biomarker with high diagnostic accuracy (>90% AUC) for detecting brain amyloid-beta and tau pathology, replacing costly PET scans and lumbar punctures.',
+					trials: 'Assessed in trials including ALZ-NET, AHEAD 3-45, TRAILBLAZER-ALZ, and SKYLINE.'
+				},
+				{
+					id: 2,
+					slug: 'alpha-synuclein-seed-amplification',
+					name: 'α-Synuclein Seed Amplification (SAA)',
+					aliases: ['synuclein', 'saa', 'parkinson', 'parkinsons', 'lewy', 'msa'],
+					therapy: 'Neurology',
+					disease: "Parkinson's Disease & Lewy Body Dementia",
+					desc: 'An ultrasensitive biophysical assay detecting misfolded pathogenic alpha-synuclein aggregates in biofluids years before overt motor neurodegeneration.',
+					trials: 'PPMI (Parkinson’s Progression Markers Initiative) and multiple early diagnostic cohorts.'
+				},
+				{
+					id: 3,
+					slug: 'serum-neurofilament-light-nfl',
+					name: 'Serum Neurofilament Light (sNfL)',
+					aliases: ['nfl', 'neurofilament', 'ms', 'multiple sclerosis', 'als', 'tbi'],
+					therapy: 'Neurology',
+					disease: 'Multiple Sclerosis, ALS & Neuroaxonal Injury',
+					desc: 'A dynamic structural biomarker measuring active subcortical and cortical axonal destruction, tracking neuroprotective drug responses and disease activity.',
+					trials: 'Widely integrated in Phase 2/3 MS (e.g., OPERA, ORATORIO) and ALS clinical programs.'
+				},
+				{
+					id: 4,
+					slug: 'ctdna-minimal-residual-disease',
+					name: 'ctDNA Minimal Residual Disease (MRD)',
+					aliases: ['ctdna', 'mrd', 'colorectal', 'crc', 'solid tumor', 'recurrence', 'residual disease'],
+					therapy: 'Oncology',
+					disease: 'Colorectal, Breast, Lung & Solid Tumors',
+					desc: 'Ultra-deep tumor-informed sequencing of cell-free circulating DNA to detect occult micrometastases months prior to radiological detection.',
+					trials: 'DYNAMIC, CIRCULATE-Japan, BESPOKE, and GALAXY clinical trials.'
+				},
+				{
+					id: 5,
+					slug: 'multi-cancer-early-detection-cfdna-methylation',
+					name: 'Multi-Cancer Early Detection (MCED)',
+					aliases: ['mced', 'galleri', 'methylation', 'early detection', 'pan cancer', 'cfdna methylation'],
+					therapy: 'Oncology',
+					disease: 'Multi-Organ Pan-Cancer Early Screening',
+					desc: 'Targeted cell-free DNA methylation profiling capable of detecting signals from >50 cancer types and pinpointing tissue-of-origin with high specificity (>99%).',
+					trials: 'PATHFINDER, NHS-Galleri trial (140,000+ participants), and CCGA.'
+				},
+				{
+					id: 6,
+					slug: 'lipoproteina',
+					name: 'Lipoprotein(a) [Lp(a)]',
+					aliases: ['lpa', 'lipoprotein', 'lipoprotein a', 'cholesterol', 'aortic stenosis', 'ascvd'],
+					therapy: 'Cardiology',
+					disease: 'Atherosclerotic Cardiovascular Disease & Calcific Aortic Stenosis',
+					desc: 'A genetically inherited causal vascular risk factor driving proatherogenic and prothrombotic risks, independent of standard LDL cholesterol levels.',
+					trials: 'HORIZON (pelacarsen), OCEAN(a) (olpasiran), and ACCELERATE trials.'
+				},
+				{
+					id: 7,
+					slug: 'inflammation-markers-hscrp-il-6',
+					name: 'Inflammation Panel (hsCRP & IL-6)',
+					aliases: ['hscrp', 'il-6', 'il6', 'crp', 'inflammation', 'inflammatory risk', 'cytokine'],
+					therapy: 'Cardiology & Immunology',
+					disease: 'Residual Inflammatory Cardiovascular Risk',
+					desc: 'Systemic inflammatory biomarkers stratifying patients with persistent vascular inflammation who benefit from targeted anti-inflammatory therapeutics.',
+					trials: 'CANTOS (canakinumab), COLCOT, and LoDoCo2 cardiovascular trials.'
+				},
+				{
+					id: 8,
+					slug: 'non-invasive-fibrosis-panels',
+					name: 'Non-Invasive Liver Fibrosis Panels (ELF & FIB-4)',
+					aliases: ['elf', 'fib4', 'fib-4', 'mash', 'nash', 'liver fibrosis', 'fibrosis', 'cirrhosis'],
+					therapy: 'Hepatology',
+					disease: 'MASH / NASH & Advanced Liver Fibrosis',
+					desc: 'Multi-marker circulating matrix turnover panels identifying advanced fibrosis (≥F3) without requiring invasive liver biopsy.',
+					trials: 'MAESTRO-NASH (resmetirom) and REGENERATE Phase 3 trials.'
+				},
+				{
+					id: 9,
+					slug: 'islet-autoantibody-staging',
+					name: 'Islet Autoantibody Staging Panel',
+					aliases: ['islet', 't1d', 'type 1 diabetes', 'gada', 'ia-2a', 'znt8a', 'diabetes'],
+					therapy: 'Metabolic',
+					disease: 'Presymptomatic Type 1 Diabetes (Stages 1 & 2)',
+					desc: 'Serological testing measuring GADA, IA-2A, ZnT8A, and IAA to identify preclinical autoimmune beta-cell loss before clinical hyperglycemia develops.',
+					trials: 'TrialNet Pathway to Prevention and Tzield (teplizumab) pivotal trials.'
+				},
+				{
+					id: 10,
+					slug: 'cystatin-c-egfr-albuminuria',
+					name: 'Cystatin C eGFR & Albuminuria',
+					aliases: ['cystatin', 'cystatin c', 'egfr', 'ckd', 'kidney', 'albuminuria', 'uacr', 'renal'],
+					therapy: 'Nephrology',
+					disease: 'Chronic Kidney Disease (CKD) & Diabetic Kidney Disease',
+					desc: 'Muscle-mass-independent filtration marker providing accurate renal function staging and identifying early glomerular damage.',
+					trials: 'DAPA-CKD, EMPA-KIDNEY, and FIDELIO-DKD renal outcome trials.'
+				},
+				{
+					id: 11,
+					slug: 'plasma-proteomic-risk-signatures',
+					name: 'Plasma Proteomic Risk Signatures',
+					aliases: ['proteomics', 'somalogic', 'olink', 'proteomic', 'longevity', 'mortality'],
+					therapy: 'Cardiology & Multi-Omics',
+					disease: 'Cardiometabolic Mortality & Multi-System Risk',
+					desc: 'High-plex aptamer/antibody proteomic arrays forecasting 5- to 10-year adverse cardiovascular outcomes and biological aging acceleration.',
+					trials: 'UK Biobank Proteomics study (54,000+ genomes) and Atherosclerosis Risk in Communities (ARIC).'
+				},
+				{
+					id: 12,
+					slug: 'digital-biomarkers',
+					name: 'Continuous Sensor Digital Biomarkers',
+					aliases: ['digital', 'wearables', 'actigraphy', 'sensor', 'smartwatch', 'telemetry'],
+					therapy: 'Digital Health & Neurology',
+					disease: "Parkinson's Motor Symptoms & Cognitive Decline",
+					desc: 'Continuous real-world physiological telemetry from smartwatches and vocal sensors providing high-frequency objective clinical endpoints.',
+					trials: 'WATCH-PD, Apple Heart Study, and RADAR-CNS trials.'
+				},
+				{
+					id: 13,
+					slug: 'circular-rna-circrna-signatures',
+					name: 'Circular RNA (circRNA) Signatures',
+					aliases: ['circrna', 'circular rna', 'non coding rna', 'exosomal rna'],
+					therapy: 'Oncology & Immunology',
+					disease: 'Solid Tumors & Systemic Autoimmune Disorders',
+					desc: 'Covalently closed exosomal non-coding RNAs exhibiting high biological resistance to cellular exonucleases as stable surveillance biomarkers.',
+					trials: 'Preclinical and Phase 1/2 translational oncology and immunogenicity callouts.'
+				},
+				{
+					id: 14,
+					slug: 'matrix-remodelling-associated-protein-5-mxra5',
+					name: 'Matrix-Remodelling Associated 5 (MXRA5)',
+					aliases: ['mxra5', 'matrix remodelling', 'nsclc', 'emt', 'metastasis'],
+					therapy: 'Oncology',
+					disease: 'Non-Small Cell Lung Cancer & Colorectal Cancer',
+					desc: 'Extracellular matrix glycoprotein biomarker promoting epithelial-mesenchymal transition (EMT), high invasiveness, and therapeutic resistance.',
+					trials: 'Translational NSCLC and colorectal cancer tissue/liquid biopsy cohorts.'
+				},
+				{
+					id: 15,
+					slug: 'blood-based-dna-methylation-risk-score',
+					name: 'Blood-Based DNAm Epigenetic Clock',
+					aliases: ['dnam', 'epigenetic clock', 'grimage', 'biological age', 'aging clock'],
+					therapy: 'Metabolic & Epigenetics',
+					disease: 'Biological Aging & Accelerated Morbidity Liability',
+					desc: 'DNA methylation epigenetic risk algorithms (GrimAge, Horvath clock) quantifying biological versus chronological age and multisystem chronic disease burden.',
+					trials: 'Framingham Heart Study and Jackson Heart Study epigenetic longevity cohorts.'
+				},
+				{
+					id: 16,
+					slug: 'urinary-metabolomic-signatures',
+					name: 'Urinary Metabolomic Signatures',
+					aliases: ['metabolomics', 'urine metabolomics', 'tca cycle', 'dkd', 'tubular'],
+					therapy: 'Nephrology & Metabolic',
+					disease: 'Diabetic Kidney Disease & Subclinical Renal Tubular Impairment',
+					desc: 'High-resolution mass spectrometry profiling capturing subtle mitochondrial TCA cycle and organic acid shifts preceding microalbuminuria.',
+					trials: 'JDRF Biomarker Consortium and CRIC (Chronic Renal Insufficiency Cohort).'
+				},
+				{
+					id: 17,
+					slug: 'urinary-clusterin-uclu',
+					name: 'Urinary Clusterin (uCLU)',
+					aliases: ['clusterin', 'uclu', 'diki', 'aki', 'acute kidney injury', 'nephrotoxicity'],
+					therapy: 'Nephrology & Drug Safety',
+					disease: 'Drug-Induced Kidney Injury (DIKI) & Tubular Necrosis',
+					desc: 'Sensitive urinary glycoprotein rapidly shed by proximal/distal tubular epithelial cells upon acute ischemic or pharmaceutical nephrotoxicity.',
+					trials: 'Predictive Safety Testing Consortium (PSTC) and critical care AKI registries.'
+				}
+			];
+
+			// Core NLP Intelligence Matcher
+			function generateNeoResponse(rawQuery) {
+				const q = rawQuery.toLowerCase().trim();
+
+				// 1. Greetings
+				if (/^(hi|hello|hey|greetings|hola|good morning|good afternoon|good evening|neo)\b/.test(q)) {
+					return {
+						text: `Hello! I'm <strong>Neo</strong>, your clinical AI guide. I'm trained on BioIntel's database of <strong>17 precision biomarkers</strong>, <strong>150+ clinical trials</strong>, and <strong>8 therapeutic areas</strong>.<br><br>You can ask me about any specific biomarker (like <em>p-tau217</em> or <em>ctDNA MRD</em>), trial benchmarks, or how our <strong>Emergence Score</strong> works!`,
+						chips: ['Tell me about Plasma p-tau217', 'What is the Emergence Score?', 'List Oncology biomarkers']
+					};
+				}
+
+				// 2. What is BioIntel
+				if (/what is biointel|about biointel|who are you|overview|what do you do/.test(q)) {
+					return {
+						text: `<strong>BioIntel</strong> is a clinical trial intelligence and precision medicine platform. It bridges curated clinical registry evidence, peer-reviewed literature, and regulatory intelligence across <strong>17 breakthrough biomarkers</strong>.<br><br>Key Capabilities:
+						<br>• <strong>Study Design Optimization:</strong> Benchmark enrollment, timing, and phase feasibility.
+						<br>• <strong>Emergence Scoring:</strong> Objective multi-domain scoring (0–100) quantifying commercial and clinical maturity.
+						<br>• <strong>Deep Profiles:</strong> Direct analytical dashboards for every biomarker.`,
+						chips: ['Explore 17 Biomarkers', 'Explain the Emergence Score', 'Show Clinical Trial Metrics']
+					};
+				}
+
+				// 3. Emergence Score Calculation
+				if (/emergence score|score|how is it calculated|formula|metric/.test(q)) {
+					return {
+						text: `BioIntel's <strong>Emergence Score (0–100)</strong> quantifies biomarker translation from bench to bedside across 5 weighted clinical dimensions:
+						<br><br>1. <strong>Biological & Clinical Validation (25 pts):</strong> Sensitivity, specificity, and cohort robustness.
+						<br>2. <strong>Active Trial Momentum (25 pts):</strong> Global interventional and observational study volume.
+						<br>3. <strong>Regulatory Posture (20 pts):</strong> FDA/EMA clearances, Breakthrough Designations, guidelines.
+						<br>4. <strong>Commercial Ecosystem (15 pts):</strong> Industry diagnostics pipelines and companion partnerships.
+						<br>5. <strong>Analytic Standardization (15 pts):</strong> Cross-platform reproducibility and reference materials.`,
+						chips: ['Show High-Scoring Biomarkers', 'Tell me about ctDNA MRD', 'Tell me about Plasma p-tau217']
+					};
+				}
+
+				// 4. Therapeutic Area Queries
+				if (/neurology|brain|neuro/.test(q)) {
+					return {
+						text: `<strong>Neurology Portfolio (3 Biomarkers):</strong>
+						<br><br>1. <a href="dashboard.html?biomarker=plasma-p-tau217" class="neo-biolink-badge">01 · Plasma p-tau217 ↗</a> — Alzheimer's Disease & MCI
+						<br>2. <a href="dashboard.html?biomarker=alpha-synuclein-seed-amplification" class="neo-biolink-badge">02 · α-Synuclein SAA ↗</a> — Parkinson's & Synucleinopathies
+						<br>3. <a href="dashboard.html?biomarker=serum-neurofilament-light-nfl" class="neo-biolink-badge">03 · Serum NfL ↗</a> — Multiple Sclerosis & ALS`,
+						chips: ['Tell me about Plasma p-tau217', 'Tell me about α-Synuclein SAA', 'What are Oncology biomarkers?']
+					};
+				}
+
+				if (/oncology|cancer|tumor/.test(q)) {
+					return {
+						text: `<strong>Oncology Portfolio (4 Biomarkers):</strong>
+						<br><br>1. <a href="dashboard.html?biomarker=ctdna-minimal-residual-disease" class="neo-biolink-badge">04 · ctDNA MRD ↗</a> — Colorectal, Breast & Lung
+						<br>2. <a href="dashboard.html?biomarker=multi-cancer-early-detection-cfdna-methylation" class="neo-biolink-badge">05 · MCED (cfDNA Methylation) ↗</a> — Pan-Cancer Early Screening
+						<br>3. <a href="dashboard.html?biomarker=circular-rna-circrna-signatures" class="neo-biolink-badge">13 · circRNA Signatures ↗</a> — Solid Tumors & Autoimmune
+						<br>4. <a href="dashboard.html?biomarker=matrix-remodelling-associated-protein-5-mxra5" class="neo-biolink-badge">14 · MXRA5 Glycoprotein ↗</a> — NSCLC & Invasiveness`,
+						chips: ['Explain ctDNA MRD', 'Tell me about MCED', 'Show Cardiology biomarkers']
+					};
+				}
+
+				if (/cardiology|heart|cardiovascular/.test(q)) {
+					return {
+						text: `<strong>Cardiology Portfolio (3 Biomarkers):</strong>
+						<br><br>1. <a href="dashboard.html?biomarker=lipoproteina" class="neo-biolink-badge">06 · Lipoprotein(a) [Lp(a)] ↗</a> — Atherosclerosis & Aortic Stenosis
+						<br>2. <a href="dashboard.html?biomarker=inflammation-markers-hscrp-il-6" class="neo-biolink-badge">07 · hsCRP & IL-6 ↗</a> — Residual Inflammatory Risk
+						<br>3. <a href="dashboard.html?biomarker=plasma-proteomic-risk-signatures" class="neo-biolink-badge">11 · Plasma Proteomic Signatures ↗</a> — Multisystem Cardiometabolic Risk`,
+						chips: ['Tell me about Lipoprotein(a)', 'Tell me about hsCRP & IL-6', 'Show Nephrology biomarkers']
+					};
+				}
+
+				if (/nephrology|kidney|renal/.test(q)) {
+					return {
+						text: `<strong>Nephrology Portfolio (3 Biomarkers):</strong>
+						<br><br>1. <a href="dashboard.html?biomarker=cystatin-c-egfr-albuminuria" class="neo-biolink-badge">10 · Cystatin C eGFR & Albuminuria ↗</a> — CKD & DKD
+						<br>2. <a href="dashboard.html?biomarker=urinary-metabolomic-signatures" class="neo-biolink-badge">16 · Urinary Metabolomics ↗</a> — Early Tubular Dysfunction
+						<br>3. <a href="dashboard.html?biomarker=urinary-clusterin-uclu" class="neo-biolink-badge">17 · Urinary Clusterin (uCLU) ↗</a> — Drug-Induced AKI Safety`,
+						chips: ['Tell me about Cystatin C', 'Tell me about Urinary Clusterin', 'Show Metabolic biomarkers']
+					};
+				}
+
+				if (/metabolic|diabetes|endocrin/.test(q)) {
+					return {
+						text: `<strong>Metabolic Portfolio (2 Biomarkers):</strong>
+						<br><br>1. <a href="dashboard.html?biomarker=islet-autoantibody-staging" class="neo-biolink-badge">09 · Islet Autoantibody Staging ↗</a> — Presymptomatic Type 1 Diabetes
+						<br>2. <a href="dashboard.html?biomarker=blood-based-dna-methylation-risk-score" class="neo-biolink-badge">15 · Blood DNAm Clocks ↗</a> — Biological Aging & Morbidity Hazards`,
+						chips: ['Tell me about Islet Autoantibodies', 'Tell me about DNAm Clocks', 'Show Neurology biomarkers']
+					};
+				}
+
+				if (/hepatology|liver|mash|nash/.test(q)) {
+					return {
+						text: `<strong>Hepatology Portfolio (1 Biomarker):</strong>
+						<br><br>• <a href="dashboard.html?biomarker=non-invasive-fibrosis-panels" class="neo-biolink-badge">08 · Non-Invasive Liver Fibrosis Panels (ELF & FIB-4) ↗</a>
+						<br><br>Detects progressive extracellular matrix turnover in MASH/NASH to classify moderate-to-advanced hepatic fibrosis (F2–F4) without invasive biopsy.`,
+						chips: ['Open Fibrosis Dashboard', 'What is BioIntel?', 'Show all 17 biomarkers']
+					};
+				}
+
+				// 5. Individual Biomarker Matching
+				for (const bio of NEO_KNOWLEDGE) {
+					const matched = bio.aliases.some(alias => q.includes(alias)) || q.includes(bio.name.toLowerCase());
+					if (matched) {
+						return {
+							text: `<strong>#${bio.id} · ${bio.name}</strong>
+							<br><br><strong>Therapy Area:</strong> ${bio.therapy}
+							<br><strong>Indication / Target:</strong> ${bio.disease}
+							<br><br><strong>Clinical Profile:</strong> ${bio.desc}
+							<br><br><strong>Key Trial Activity:</strong> ${bio.trials}
+							<br><br><a href="dashboard.html?biomarker=${bio.slug}" class="neo-biolink-badge">Open Dedicated ${bio.name} Dashboard ↗</a>`,
+							chips: [`More about ${bio.therapy}`, 'What is the Emergence Score?', 'List other biomarkers']
+						};
+					}
+				}
+
+				// 6. List all biomarkers
+				if (/all biomarkers|list|17|portfolio/.test(q)) {
+					const listText = NEO_KNOWLEDGE.map(b => `• <strong>${b.id < 10 ? '0' + b.id : b.id}</strong>: <a href="dashboard.html?biomarker=${b.slug}" style="color:#85B8FF;text-decoration:underline;">${b.name}</a> (${b.therapy})`).join('<br>');
+					return {
+						text: `Here are all <strong>17 Precision Biomarkers</strong> cataloged in BioIntel:<br><br>${listText}<br><br>Click any biomarker above or ask me about one for detailed clinical trials!`,
+						chips: ['Tell me about Plasma p-tau217', 'Tell me about ctDNA MRD', 'Tell me about Lipoprotein(a)']
+					};
+				}
+
+				// 7. General fallback
+				return {
+					text: `I've analyzed your question against BioIntel's clinical database. I can tell you in-depth about:
+					<br>• Any of our <strong>17 biomarkers</strong> (e.g. <em>p-tau217, ctDNA MRD, Lp(a), SAA, NfL, ELF</em>).
+					<br>• The <strong>8 Therapeutic Areas</strong> (Neurology, Oncology, Cardiology, etc.).
+					<br>• Our <strong>Emergence Scoring</strong> methodology and 150+ clinical trials.
+					<br><br>Which topic would you like me to unpack?`,
+					chips: ['List all 17 Biomarkers', 'Explain Emergence Score', 'Show Oncology Biomarkers']
+				};
+			}
+
+			function appendNeoMessage(sender, htmlContent, chips = []) {
+				const msgDiv = document.createElement('div');
+				msgDiv.className = `neo-msg neo-msg-${sender}`;
+
+				const bubbleDiv = document.createElement('div');
+				bubbleDiv.className = 'neo-msg-bubble';
+				bubbleDiv.innerHTML = htmlContent;
+				msgDiv.appendChild(bubbleDiv);
+
+				neoMessagesStream.appendChild(msgDiv);
+
+				// Update suggestion chips if provided
+				const oldChips = document.getElementById('neoQuickChips');
+				if (oldChips) oldChips.remove();
+
+				if (chips && chips.length > 0) {
+					const chipsContainer = document.createElement('div');
+					chipsContainer.className = 'neo-quick-chips';
+					chipsContainer.id = 'neoQuickChips';
+
+					chips.forEach(chipText => {
+						const chipBtn = document.createElement('button');
+						chipBtn.className = 'neo-chip-btn';
+						chipBtn.textContent = chipText;
+						chipBtn.addEventListener('click', () => {
+							handleUserQuery(chipText);
+						});
+						chipsContainer.appendChild(chipBtn);
+					});
+
+					neoMessagesStream.appendChild(chipsContainer);
+				}
+
+				// Auto-scroll
+				neoMessagesStream.scrollTop = neoMessagesStream.scrollHeight;
+			}
+
+			function handleUserQuery(query) {
+				if (!query || !query.trim()) return;
+				const cleanQuery = query.trim();
+
+				// Append user message
+				appendNeoMessage('user', cleanQuery);
+				if (neoInputField) neoInputField.value = '';
+
+				// Show typing indicator briefly for natural feel
+				const typingDiv = document.createElement('div');
+				typingDiv.className = 'neo-msg neo-msg-assistant';
+				typingDiv.id = 'neoTyping';
+				typingDiv.innerHTML = '<div class="neo-msg-bubble" style="color:var(--accent-blue);font-style:italic;">Neo is thinking...</div>';
+				neoMessagesStream.appendChild(typingDiv);
+				neoMessagesStream.scrollTop = neoMessagesStream.scrollHeight;
+
+				setTimeout(() => {
+					typingDiv.remove();
+					const response = generateNeoResponse(cleanQuery);
+					appendNeoMessage('assistant', response.text, response.chips);
+				}, 350);
+			}
+
+			// Form submission
+			if (neoChatForm && neoInputField) {
+				neoChatForm.addEventListener('submit', (e) => {
+					e.preventDefault();
+					handleUserQuery(neoInputField.value);
+				});
+			}
+
+			// Initial chip listeners
+			document.querySelectorAll('.neo-chip-btn').forEach(btn => {
+				btn.addEventListener('click', () => {
+					const q = btn.getAttribute('data-query') || btn.textContent;
+					handleUserQuery(q);
+				});
+			});
+
+			// Reset Chat
+			if (neoResetBtn) {
+				neoResetBtn.addEventListener('click', () => {
+					neoMessagesStream.innerHTML = `
+						<div class="neo-msg neo-msg-assistant">
+							<div class="neo-msg-bubble">
+								Conversation cleared. Hello again! I'm <strong>Neo</strong>, your BioIntel clinical intelligence assistant. What can I look up for you?
+							</div>
+						</div>
+						<div class="neo-quick-chips" id="neoQuickChips">
+							<button class="neo-chip-btn" data-query="What is BioIntel?">💡 What is BioIntel?</button>
+							<button class="neo-chip-btn" data-query="Tell me about Plasma p-tau217">🧠 Plasma p-tau217</button>
+							<button class="neo-chip-btn" data-query="Explain ctDNA MRD in Cancer">🔬 ctDNA MRD in Cancer</button>
+							<button class="neo-chip-btn" data-query="What are the 8 therapeutic areas?">🌐 8 Therapeutic Areas</button>
+							<button class="neo-chip-btn" data-query="How is the Emergence Score calculated?">📊 Emergence Score</button>
+						</div>
+					`;
+					// Re-bind quick chips
+					document.querySelectorAll('.neo-chip-btn').forEach(btn => {
+						btn.addEventListener('click', () => {
+							const q = btn.getAttribute('data-query') || btn.textContent;
+							handleUserQuery(q);
+						});
+					});
+				});
+			}
+		});
+	</script>
+</body>
+</html>
